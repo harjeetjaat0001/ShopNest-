@@ -1,0 +1,103 @@
+
+.recent-orders {
+  background: #ffffff;
+  padding: 25px;
+  margin-top: 30px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eeeeee;
+}
+
+.recent-orders h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.recent-orders-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.recent-orders-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 700px;
+}
+
+.recent-orders-table th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.recent-orders-table td {
+  padding: 17px 16px;
+  color: #475569;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f5f9;
+  white-space: nowrap;
+}
+
+.recent-orders-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.recent-orders-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.recent-orders-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.recent-orders-table td:first-child {
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.recent-orders-table td:nth-child(2) {
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.recent-orders-table td:nth-child(4) {
+  color: #111827;
+  font-weight: 700;
+}
+
+/* Empty and loading messages */
+.recent-orders > p {
+  margin-top: 20px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .recent-orders {
+    padding: 18px 14px;
+    margin-top: 22px;
+  }
+
+  .recent-orders h2 {
+    font-size: 18px;
+  }
+
+  .recent-orders-table th,
+  .recent-orders-table td {
+    padding: 13px 12px;
+    font-size: 13px;
+  }
+}
