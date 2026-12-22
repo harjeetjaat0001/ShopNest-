@@ -5,33 +5,72 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 import sendEmail from "../utils/sendEmail.js";
 
+// Reusable validation helpers
+const isValidEmail = (email) => {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+};
+
+const isStrongPassword = (password) => {
+  return (
+    typeof password === "string" &&
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,72}$/.test(password)
+  );
+};
+
+const isValidName = (name) => {
+  return (
+    typeof name === "string" &&
+    name.trim().length >= 3 &&
+    name.trim().length <= 50
+  );
+};
+
+const getNormalizedEmail = (email) => email.trim().toLowerCase();
+
 // REGISTER
 export const registerUser = async (req, res) => {
   try {
     const { name, email, password } = req.body;
 
-    if (!name || !email || !password) {
-      return res.status(400).json({ message: "All Fields are required" });
-    }
-
-    if (name.trim().length < 3) {
+    if (
+      typeof name !== "string" ||
+      typeof email !== "string" ||
+      typeof password !== "string"
+    ) {
       return res.status(400).json({
-        message: "Name must be at least 3 characters",
+        message: "Name, email and password are required",
       });
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
-
-    if (password.length < 8) {
+    if (!isValidName(name)) {
       return res.status(400).json({
-        message: "Password must be at least 8 characters",
+        message: "Name must be between 3 and 50 characters",
       });
     }
 
-    const existingUser = await User.findOne({ email: normalizedEmail });
+    const normalizedEmail = getNormalizedEmail(email);
+
+    if (!isValidEmail(normalizedEmail)) {
+      return res.status(400).json({
+        message: "Please enter a valid email address",
+      });
+    }
+
+    if (!isStrongPassword(password)) {
+      return res.status(400).json({
+        message:
+          "Password must be 8-72 characters and contain uppercase, lowercase and a number",
+      });
+    }
+
+    const existingUser = await User.findOne({
+      email: normalizedEmail,
+    });
 
     if (existingUser) {
-      return res.status(409).json({ message: "User Already Exists" });
+      return res.status(409).json({
+        message: "User already exists",
+      });
     }
 
     if (!process.env.JWT_SECRET) {
@@ -53,7 +92,7 @@ export const registerUser = async (req, res) => {
     );
 
     return res.status(201).json({
-      message: "Registration Successfully",
+      message: "Registration successful",
       token,
       user: {
         id: user._id,
@@ -64,7 +103,22 @@ export const registerUser = async (req, res) => {
     });
   } catch (error) {
     console.log("Register Error:", error.message);
-    return res.status(500).json({ message: "Server Error" });
+
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: "Email already registered",
+      });
+    }
+
+    if (error.name === "ValidationError") {
+      return res.status(400).json({
+        message: error.message,
+      });
+    }
+
+    return res.status(500).json({
+      message: "Server Error",
+    });
   }
 };
 
@@ -73,14 +127,28 @@ export const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
       return res.status(400).json({
         message: "Email and password are required",
       });
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
-    const user = await User.findOne({ email: normalizedEmail });
+    const normalizedEmail = getNormalizedEmail(email);
+
+    if (!isValidEmail(normalizedEmail)) {
+      return res.status(400).json({
+        message: "Please enter a valid email address",
+      });
+    }
+
+    const user = await User.findOne({
+      email: normalizedEmail,
+    }).select("+password");
 
     if (!user) {
       return res.status(401).json({
@@ -118,7 +186,10 @@ export const loginUser = async (req, res) => {
     });
   } catch (error) {
     console.log("Login Error:", error.message);
-    return res.status(500).json({ message: "Server Error" });
+
+    return res.status(500).json({
+      message: "Server Error",
+    });
   }
 };
 
@@ -127,14 +198,24 @@ export const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
 
-    if (!email) {
-      return res.status(400).json({ message: "Email is required" });
+    if (typeof email !== "string" || !email.trim()) {
+      return res.status(400).json({
+        message: "Email is required",
+      });
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
-    const user = await User.findOne({ email: normalizedEmail });
+    const normalizedEmail = getNormalizedEmail(email);
 
-    // Same response whether account exists or not
+    if (!isValidEmail(normalizedEmail)) {
+      return res.status(400).json({
+        message: "Please enter a valid email address",
+      });
+    }
+
+    const user = await User.findOne({
+      email: normalizedEmail,
+    });
+
     if (!user) {
       return res.status(200).json({
         message: "If an account exists, an OTP will be sent.",
@@ -142,7 +223,11 @@ export const forgotPassword = async (req, res) => {
     }
 
     const otp = crypto.randomInt(100000, 1000000).toString();
-    const otpHash = crypto.createHash("sha256").update(otp).digest("hex");
+
+    const otpHash = crypto
+      .createHash("sha256")
+      .update(otp)
+      .digest("hex");
 
     user.emailOtpHash = otpHash;
     user.emailOtpExpiresAt = new Date(Date.now() + 10 * 60 * 1000);
@@ -158,7 +243,7 @@ export const forgotPassword = async (req, res) => {
           <p>Your password reset OTP is:</p>
           <h1>${otp}</h1>
           <p>This OTP expires in 10 minutes.</p>
-          <p>If you did not request this, you can ignore this email.</p>
+          <p>If you did not request this, ignore this email.</p>
         `
       );
     } catch (emailError) {
@@ -174,7 +259,10 @@ export const forgotPassword = async (req, res) => {
     });
   } catch (error) {
     console.log("Forgot Password Error:", error.message);
-    return res.status(500).json({ message: "Unable to process request" });
+
+    return res.status(500).json({
+      message: "Unable to process request",
+    });
   }
 };
 
@@ -183,23 +271,33 @@ export const verifyResetOtp = async (req, res) => {
   try {
     const { email, otp } = req.body;
 
-    if (!email || !otp) {
+    if (
+      typeof email !== "string" ||
+      typeof otp !== "string" && typeof otp !== "number" ||
+      !email.trim() ||
+      !/^\d{6}$/.test(String(otp))
+    ) {
       return res.status(400).json({
-        message: "Email and OTP are required",
+        message: "Valid email and 6-digit OTP are required",
       });
     }
 
-    if (!/^\d{6}$/.test(String(otp))) {
-      return res.status(400).json({ message: "Invalid or expired OTP" });
+    const normalizedEmail = getNormalizedEmail(email);
+
+    if (!isValidEmail(normalizedEmail)) {
+      return res.status(400).json({
+        message: "Please enter a valid email address",
+      });
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
-
-    const user = await User.findOne({ email: normalizedEmail })
-      .select("+emailOtpHash +emailOtpExpiresAt");
+    const user = await User.findOne({
+      email: normalizedEmail,
+    }).select("+emailOtpHash +emailOtpExpiresAt");
 
     if (!user || !user.emailOtpHash || !user.emailOtpExpiresAt) {
-      return res.status(400).json({ message: "Invalid or expired OTP" });
+      return res.status(400).json({
+        message: "Invalid or expired OTP",
+      });
     }
 
     if (user.emailOtpExpiresAt.getTime() < Date.now()) {
@@ -207,7 +305,9 @@ export const verifyResetOtp = async (req, res) => {
       user.emailOtpExpiresAt = null;
       await user.save();
 
-      return res.status(400).json({ message: "OTP has expired" });
+      return res.status(400).json({
+        message: "OTP has expired",
+      });
     }
 
     const submittedHash = crypto
@@ -216,7 +316,9 @@ export const verifyResetOtp = async (req, res) => {
       .digest("hex");
 
     if (submittedHash !== user.emailOtpHash) {
-      return res.status(400).json({ message: "Invalid or expired OTP" });
+      return res.status(400).json({
+        message: "Invalid or expired OTP",
+      });
     }
 
     return res.status(200).json({
@@ -224,7 +326,10 @@ export const verifyResetOtp = async (req, res) => {
     });
   } catch (error) {
     console.log("OTP Verification Error:", error.message);
-    return res.status(500).json({ message: "Server Error" });
+
+    return res.status(500).json({
+      message: "Server Error",
+    });
   }
 };
 
@@ -233,29 +338,47 @@ export const resetPassword = async (req, res) => {
   try {
     const { email, otp, newPassword } = req.body;
 
-    if (!email || !otp || !newPassword) {
+    if (
+      typeof email !== "string" ||
+      typeof newPassword !== "string" ||
+      typeof otp !== "string" && typeof otp !== "number" ||
+      !email.trim() ||
+      !newPassword
+    ) {
       return res.status(400).json({
         message: "Email, OTP and new password are required",
       });
     }
 
-    if (newPassword.length < 8) {
+    const normalizedEmail = getNormalizedEmail(email);
+
+    if (!isValidEmail(normalizedEmail)) {
       return res.status(400).json({
-        message: "Password must be at least 8 characters",
+        message: "Please enter a valid email address",
+      });
+    }
+
+    if (!isStrongPassword(newPassword)) {
+      return res.status(400).json({
+        message:
+          "Password must be 8-72 characters and contain uppercase, lowercase and a number",
       });
     }
 
     if (!/^\d{6}$/.test(String(otp))) {
-      return res.status(400).json({ message: "Invalid or expired OTP" });
+      return res.status(400).json({
+        message: "Invalid or expired OTP",
+      });
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
-
-    const user = await User.findOne({ email: normalizedEmail })
-      .select("+emailOtpHash +emailOtpExpiresAt");
+    const user = await User.findOne({
+      email: normalizedEmail,
+    }).select("+emailOtpHash +emailOtpExpiresAt +password");
 
     if (!user || !user.emailOtpHash || !user.emailOtpExpiresAt) {
-      return res.status(400).json({ message: "Invalid or expired OTP" });
+      return res.status(400).json({
+        message: "Invalid or expired OTP",
+      });
     }
 
     if (user.emailOtpExpiresAt.getTime() < Date.now()) {
@@ -263,7 +386,9 @@ export const resetPassword = async (req, res) => {
       user.emailOtpExpiresAt = null;
       await user.save();
 
-      return res.status(400).json({ message: "OTP has expired" });
+      return res.status(400).json({
+        message: "OTP has expired",
+      });
     }
 
     const submittedHash = crypto
@@ -272,7 +397,9 @@ export const resetPassword = async (req, res) => {
       .digest("hex");
 
     if (submittedHash !== user.emailOtpHash) {
-      return res.status(400).json({ message: "Invalid or expired OTP" });
+      return res.status(400).json({
+        message: "Invalid or expired OTP",
+      });
     }
 
     user.password = await bcrypt.hash(newPassword, 10);
@@ -286,6 +413,9 @@ export const resetPassword = async (req, res) => {
     });
   } catch (error) {
     console.log("Reset Password Error:", error.message);
-    return res.status(500).json({ message: "Server Error" });
+
+    return res.status(500).json({
+      message: "Server Error",
+    });
   }
 };
