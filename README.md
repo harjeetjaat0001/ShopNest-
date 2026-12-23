@@ -196,5 +196,10 @@ Frontend runs at:
 GitHub: [https://github.com/harjeetjaat0001](https://github.com/harjeetjaat0001)
 
 ---
+## What I Learned
+- Building REST APIs with Node.js and Express
+- Authentication with JWT and protected routes
+- Connecting React frontend with backend using Axios
+- Deploying frontend on Vercel and backend on Render
 
 ⭐ If you find this project useful, feel free to explore the repository.
