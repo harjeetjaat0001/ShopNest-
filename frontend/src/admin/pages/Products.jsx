@@ -5,7 +5,8 @@ import { FaEdit, FaTrash, FaPlus } from "react-icons/fa";
 import api from "../../services/api";
 import "./Products.css";
 import "./EditProduct.css";
-
+import ProductTableSkeleton from "../components/Skeleton/ProductTableSkeleton";
+import "../components/Skeleton/ProductTableSkeleton.css";
 const Products = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -76,7 +77,7 @@ const Products = () => {
 
       <div className="products-table-container">
         {loading ? (
-          <p className="table-message">Loading products...</p>
+         <ProductTableSkeleton />
         ) : error ? (
           <p className="table-message error">{error}</p>
         ) : products.length === 0 ? (
