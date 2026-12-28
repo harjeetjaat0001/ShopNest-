@@ -1,5 +1,4 @@
-
-import { NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   FiGrid,
   FiPackage,
@@ -12,7 +11,6 @@ import {
 import { useAuth } from "../../context/useAuth";
 import "./Sidebar.css";
 
-
 const Sidebar = () => {
   const { logout } = useAuth();
   const navigate = useNavigate();
@@ -24,10 +22,12 @@ const Sidebar = () => {
 
   return (
     <aside className="admin-sidebar">
-      <div className="admin-sidebar-logo">
-        Shop<span>Nest</span>
-        <small>ADMIN PANEL</small>
-      </div>
+      <Link to="/" className="admin-sidebar-logo-link">
+        <div className="admin-sidebar-logo">
+          Shop<span>Nest</span>
+          <small>ADMIN PANEL</small>
+        </div>
+      </Link>
 
       <nav className="admin-sidebar-nav">
         <NavLink to="/admin" end>
