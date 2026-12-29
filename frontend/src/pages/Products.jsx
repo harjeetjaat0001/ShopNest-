@@ -4,6 +4,8 @@ import { useLocation } from "react-router-dom";
 import api from "../services/api";
 import ProductCard from "../components/product/ProductCard";
 import "./Products.css";
+import ProductSkeleton from "../components/product/ProductSkeleton";
+import "../components/product/ProductSkeleton.css";
 
 const getCategoryFromPath = (pathname) => {
   const categories = {
@@ -193,9 +195,7 @@ const Products = () => {
         </button>
       </div>
 
-      {loading && (
-        <p className="products-message">Loading products...</p>
-      )}
+     {loading && <ProductSkeleton />}
 
       {!loading && error && (
         <p className="products-error">{error}</p>

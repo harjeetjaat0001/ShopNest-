@@ -40,7 +40,7 @@ const Register = () => {
 
       setTimeout(() => {
         navigate("/login");
-      }, 1200);
+      }, 1000);
     } catch (err) {
       setError(
         err.response?.data?.message || "Registration failed. Try again."
