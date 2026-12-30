@@ -2,12 +2,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
+import { useShop } from "../context/useShop";
 import api from "../services/api";
 import "./Login.css";
 
 const Login = () => {
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { showNotification } = useShop();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -15,8 +17,6 @@ const Login = () => {
   });
 
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -30,9 +30,6 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    setError("");
-    setSuccess("");
-
     try {
       setLoading(true);
 
@@ -41,14 +38,19 @@ const Login = () => {
       const { token, user } = response.data;
 
       if (!token || !user) {
-        setError("Invalid server response.");
+        showNotification({
+          type: "error",
+          message: "Invalid server response.",
+        });
         return;
       }
 
-      // AuthContext mein login status update hoga
       login(token, user);
 
-      setSuccess("Login successful!");
+      showNotification({
+        type: "success",
+        message: "Login successful! Welcome to ShopNest.",
+      });
 
       if (user.role === "admin") {
         navigate("/admin");
@@ -56,9 +58,12 @@ const Login = () => {
         navigate("/");
       }
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Login failed. Please try again."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Login failed. Please try again.",
+      });
     } finally {
       setLoading(false);
     }
@@ -72,9 +77,6 @@ const Login = () => {
         <p className="login-subtitle">
           Login to continue shopping with ShopNest.
         </p>
-
-        {error && <div className="login-error">{error}</div>}
-        {success && <div className="login-success">{success}</div>}
 
         <form onSubmit={handleSubmit}>
           <div className="login-form-group">
@@ -115,7 +117,8 @@ const Login = () => {
         </form>
 
         <p className="login-register-text">
-          Don't have an account? <Link to="/register">Create Account</Link>
+          Don't have an account?{" "}
+          <Link to="/register">Create Account</Link>
         </p>
       </div>
     </main>

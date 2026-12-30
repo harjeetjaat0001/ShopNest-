@@ -1,7 +1,5 @@
 
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
 import { ShopProvider } from "./context/ShopContext";
 import { AuthProvider } from "./context/AuthContext";
@@ -36,14 +34,6 @@ const AppContent = () => {
   return (
     <>
       {!isAdminRoute && <Navbar />}
-
-      <ToastContainer
-        position="top-right"
-        autoClose={2500}
-        theme="colored"
-        closeOnClick
-        pauseOnHover
-      />
 
       <Routes>
         {/* Public Routes */}
@@ -95,13 +85,13 @@ const AppContent = () => {
 
 const App = () => {
   return (
-    <ShopProvider>
+    <BrowserRouter>
       <AuthProvider>
-        <BrowserRouter>
+        <ShopProvider>
           <AppContent />
-        </BrowserRouter>
+        </ShopProvider>
       </AuthProvider>
-    </ShopProvider>
+    </BrowserRouter>
   );
 };
 

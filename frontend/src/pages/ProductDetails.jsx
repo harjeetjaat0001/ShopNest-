@@ -13,7 +13,6 @@ const ProductDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -40,9 +39,6 @@ const ProductDetails = () => {
     if (!product || product.stock <= 0) return;
 
     addToCart(product, quantity);
-    setMessage(`${quantity} item(s) added to cart!`);
-
-    setTimeout(() => setMessage(""), 2500);
   };
 
   if (loading) {
@@ -120,10 +116,6 @@ const ProductDetails = () => {
         >
           {product.stock > 0 ? "Add to Cart" : "Out of Stock"}
         </button>
-
-        {message && (
-          <p className="pd-success">{message}</p>
-        )}
 
         <Link to="/products" className="pd-back">
           ← Back to Shop

@@ -1,10 +1,13 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useShop } from "../context/useShop";
 import api from "../services/api";
 import "./ForgotPassword.css";
 
 const ForgotPassword = () => {
+  const { showNotification } = useShop();
+
   const [step, setStep] = useState(1);
 
   const [email, setEmail] = useState("");
@@ -13,13 +16,9 @@ const ForgotPassword = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   const handleSendOtp = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
 
     try {
       setLoading(true);
@@ -28,12 +27,19 @@ const ForgotPassword = () => {
         email,
       });
 
-      setSuccess(response.data.message);
+      showNotification({
+        type: "success",
+        message: response.data.message,
+      });
+
       setStep(2);
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Unable to send OTP. Try again."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Unable to send OTP. Try again.",
+      });
     } finally {
       setLoading(false);
     }
@@ -41,8 +47,6 @@ const ForgotPassword = () => {
 
   const handleVerifyOtp = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
 
     try {
       setLoading(true);
@@ -52,12 +56,19 @@ const ForgotPassword = () => {
         otp,
       });
 
-      setSuccess(response.data.message);
+      showNotification({
+        type: "success",
+        message: response.data.message,
+      });
+
       setStep(3);
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Invalid OTP. Please try again."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Invalid OTP. Please try again.",
+      });
     } finally {
       setLoading(false);
     }
@@ -65,16 +76,20 @@ const ForgotPassword = () => {
 
   const handleResetPassword = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
 
     if (newPassword.length < 8) {
-      setError("Password must contain at least 8 characters.");
+      showNotification({
+        type: "error",
+        message: "Password must contain at least 8 characters.",
+      });
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      setError("Passwords do not match.");
+      showNotification({
+        type: "error",
+        message: "Passwords do not match.",
+      });
       return;
     }
 
@@ -87,12 +102,19 @@ const ForgotPassword = () => {
         newPassword,
       });
 
-      setSuccess(response.data.message);
+      showNotification({
+        type: "success",
+        message: response.data.message,
+      });
+
       setStep(4);
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Password reset failed. Try again."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Password reset failed. Try again.",
+      });
     } finally {
       setLoading(false);
     }
@@ -108,6 +130,7 @@ const ForgotPassword = () => {
 
             <form onSubmit={handleSendOtp}>
               <label>Email Address</label>
+
               <input
                 type="email"
                 placeholder="Enter your email"
@@ -130,6 +153,7 @@ const ForgotPassword = () => {
 
             <form onSubmit={handleVerifyOtp}>
               <label>OTP</label>
+
               <input
                 type="text"
                 inputMode="numeric"
@@ -142,7 +166,10 @@ const ForgotPassword = () => {
                 required
               />
 
-              <button type="submit" disabled={loading || otp.length !== 6}>
+              <button
+                type="submit"
+                disabled={loading || otp.length !== 6}
+              >
                 {loading ? "Verifying..." : "Verify OTP"}
               </button>
             </form>
@@ -152,8 +179,7 @@ const ForgotPassword = () => {
               className="forgot-back-button"
               onClick={() => {
                 setStep(1);
-                setError("");
-                setSuccess("");
+                setOtp("");
               }}
             >
               Change Email
@@ -168,6 +194,7 @@ const ForgotPassword = () => {
 
             <form onSubmit={handleResetPassword}>
               <label>New Password</label>
+
               <input
                 type="password"
                 placeholder="Enter new password"
@@ -178,6 +205,7 @@ const ForgotPassword = () => {
               />
 
               <label>Confirm Password</label>
+
               <input
                 type="password"
                 placeholder="Confirm new password"
@@ -198,15 +226,11 @@ const ForgotPassword = () => {
           <>
             <h1>Password Changed!</h1>
             <p>Your password has been reset successfully.</p>
+
             <Link to="/login" className="forgot-login-link">
               Go to Login
             </Link>
           </>
-        )}
-
-        {error && <div className="forgot-error">{error}</div>}
-        {success && step !== 4 && (
-          <div className="forgot-success">{success}</div>
         )}
 
         {step !== 4 && (

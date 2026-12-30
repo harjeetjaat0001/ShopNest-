@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
@@ -36,6 +37,7 @@ const Navbar = () => {
           <span className="navbar-logo-icon">
             <FiShoppingBag />
           </span>
+
           <span className="navbar-brand-name">
             Shop<span>Nest</span>
           </span>
@@ -56,7 +58,9 @@ const Navbar = () => {
             <>
               <span className="navbar-user">
                 <FiUser />
-                <span className="navbar-user-name">{user?.name}</span>
+                <span className="navbar-user-name">
+                  {user?.name}
+                </span>
               </span>
 
               {user?.role === "admin" && (
@@ -85,9 +89,18 @@ const Navbar = () => {
             </Link>
           )}
 
-          <Link to="/cart" className="cart-button" title="Cart">
+          {/* Cart */}
+          <Link
+            to="/cart"
+            className="cart-button"
+            title="Cart"
+            aria-label={`Shopping cart, ${cartCount} items`}
+          >
             <FiShoppingCart />
-            <span className="cart-count">{cartCount}</span>
+
+            <span key={cartCount} className="cart-count">
+              {cartCount > 99 ? "99+" : cartCount}
+            </span>
           </Link>
 
           {/* Mobile Menu Button */}
@@ -95,7 +108,11 @@ const Navbar = () => {
             type="button"
             className="navbar-menu-toggle"
             onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-label={
+              menuOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"
+            }
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
           >
@@ -107,7 +124,9 @@ const Navbar = () => {
       {/* Mobile Navigation */}
       <nav
         id="mobile-navigation"
-        className={`mobile-navbar-links ${menuOpen ? "show" : ""}`}
+        className={`mobile-navbar-links ${
+          menuOpen ? "show" : ""
+        }`}
       >
         <NavLink to="/" onClick={closeMenu}>Home</NavLink>
         <NavLink to="/products" onClick={closeMenu}>Shop</NavLink>

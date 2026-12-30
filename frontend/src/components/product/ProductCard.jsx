@@ -1,30 +1,19 @@
 
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useShop } from "../../context/useShop";
 import "./ProductCard.css";
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useShop();
-  const [message, setMessage] = useState("");
 
   const image =
     product.images?.[0]?.url ||
     "https://placehold.co/400x500?text=ShopNest";
 
   const handleAddToCart = () => {
-    if (product.stock <= 0) {
-      setMessage("Product is out of stock!");
-      setTimeout(() => setMessage(""), 2000);
-      return;
-    }
+    if (!product || product.stock <= 0) return;
 
     addToCart(product);
-    setMessage("✓ Added to Cart!");
-
-    setTimeout(() => {
-      setMessage("");
-    }, 2000);
   };
 
   return (
@@ -60,12 +49,6 @@ const ProductCard = ({ product }) => {
           {product.stock > 0 ? "Add to Cart" : "Out of Stock"}
         </button>
       </div>
-
-      {message && (
-        <div className="cart-toast">
-          {message}
-        </div>
-      )}
     </div>
   );
 };

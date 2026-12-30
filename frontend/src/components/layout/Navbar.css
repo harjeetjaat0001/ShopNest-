@@ -285,3 +285,31 @@
     transition: none !important;
   }
 }
+
+/* Cart Badge Animation */
+.cart-count {
+  animation: cartBadgePop 0.35s ease;
+  transform-origin: center;
+}
+
+@keyframes cartBadgePop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.5;
+  }
+
+  65% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-count {
+    animation: none;
+  }
+}

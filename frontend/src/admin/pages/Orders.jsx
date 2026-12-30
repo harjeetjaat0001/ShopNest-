@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useState } from "react";
+import { useShop } from "../../context/useShop";
 import api from "../../services/api";
 import "./Orders.css";
 
@@ -66,6 +67,8 @@ const renderTableSkeleton = () => (
 );
 
 const Orders = () => {
+  const { showNotification } = useShop();
+
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -148,17 +151,23 @@ const Orders = () => {
           order._id === orderId ? updatedOrder : order
         )
       );
+
+      showNotification({
+        type: "success",
+        message: `Order status updated to ${orderStatus}.`,
+      });
     } catch (err) {
-      alert(
-        err.response?.data?.message ||
-        "Unable to update order status."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Unable to update order status.",
+      });
     } finally {
       setUpdatingId("");
     }
   };
 
-  // Order statistics
   const pendingOrders = orders.filter(
     (order) => order.orderStatus === "PLACED"
   ).length;
@@ -173,8 +182,6 @@ const Orders = () => {
 
   return (
     <div className="admin-orders">
-
-      {/* Page Heading */}
       <div className="admin-page-heading">
         <div>
           <h1>Orders</h1>
@@ -190,16 +197,13 @@ const Orders = () => {
         </button>
       </div>
 
-      {/* Error Message */}
       {error && (
         <div className="orders-error">
           {error}
         </div>
       )}
 
-      {/* Statistics */}
       <div className="orders-stats">
-
         {loading ? (
           Array.from({ length: 4 }).map((_, index) => (
             <div
@@ -235,12 +239,9 @@ const Orders = () => {
             </div>
           </>
         )}
-
       </div>
 
-      {/* Orders Table */}
       <div className="orders-table-container">
-
         <div className="orders-table-heading">
           <h2>All Orders</h2>
 
@@ -257,7 +258,6 @@ const Orders = () => {
           </p>
         ) : (
           <table className="admin-orders-table">
-
             <thead>
               <tr>
                 <th>Order ID</th>
@@ -273,7 +273,6 @@ const Orders = () => {
             <tbody>
               {orders.map((order) => (
                 <tr key={order._id}>
-
                   <td>
                     <span className="order-id">
                       #{order._id.slice(-8).toUpperCase()}
@@ -362,14 +361,11 @@ const Orders = () => {
                       ).toLocaleDateString("en-IN")}
                     </span>
                   </td>
-
                 </tr>
               ))}
             </tbody>
-
           </table>
         )}
-
       </div>
     </div>
   );

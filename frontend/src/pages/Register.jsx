@@ -1,11 +1,13 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useShop } from "../context/useShop";
 import api from "../services/api";
 import "./Register.css";
 
 const Register = () => {
   const navigate = useNavigate();
+  const { showNotification } = useShop();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -14,8 +16,6 @@ const Register = () => {
   });
 
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -28,23 +28,27 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
 
     try {
       setLoading(true);
 
       await api.post("/auth/register", formData);
 
-      setSuccess("Account created successfully!");
+      showNotification({
+        type: "success",
+        message: "Account created successfully!",
+      });
 
       setTimeout(() => {
         navigate("/login");
       }, 1000);
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Registration failed. Try again."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Registration failed. Try again.",
+      });
     } finally {
       setLoading(false);
     }
@@ -54,16 +58,15 @@ const Register = () => {
     <main className="register-page">
       <div className="register-card">
         <h1>Create Account</h1>
+
         <p className="register-subtitle">
           Join ShopNest and start shopping.
         </p>
 
-        {error && <div className="register-error">{error}</div>}
-        {success && <div className="register-success">{success}</div>}
-
         <form onSubmit={handleSubmit}>
           <div className="register-form-group">
             <label htmlFor="name">Full Name</label>
+
             <input
               id="name"
               type="text"
@@ -77,6 +80,7 @@ const Register = () => {
 
           <div className="register-form-group">
             <label htmlFor="register-email">Email Address</label>
+
             <input
               id="register-email"
               type="email"
@@ -90,6 +94,7 @@ const Register = () => {
 
           <div className="register-form-group">
             <label htmlFor="register-password">Password</label>
+
             <input
               id="register-password"
               type="password"
@@ -108,7 +113,8 @@ const Register = () => {
         </form>
 
         <p className="register-login-text">
-          Already have an account? <Link to="/login">Login</Link>
+          Already have an account?{" "}
+          <Link to="/login">Login</Link>
         </p>
       </div>
     </main>

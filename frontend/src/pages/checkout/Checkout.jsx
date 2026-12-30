@@ -18,7 +18,12 @@ const initialAddress = {
 const Checkout = () => {
   const navigate = useNavigate();
 
-  const { cartItems, cartTotal, clearCart } = useShop();
+  const {
+    cartItems,
+    cartTotal,
+    clearCart,
+    showNotification,
+  } = useShop();
 
   const [address, setAddress] = useState(initialAddress);
   const [savedAddresses, setSavedAddresses] = useState([]);
@@ -29,9 +34,6 @@ const Checkout = () => {
   const [loading, setLoading] = useState(false);
   const [placingOrder, setPlacingOrder] = useState(false);
   const [fetchingAddresses, setFetchingAddresses] = useState(true);
-
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
 
   // Fetch saved addresses
   useEffect(() => {
@@ -56,10 +58,12 @@ const Checkout = () => {
         });
       } catch (err) {
         if (!ignore) {
-          setError(
-            err.response?.data?.message ||
-              "Unable to load addresses."
-          );
+          showNotification({
+            type: "error",
+            message:
+              err.response?.data?.message ||
+              "Unable to load addresses.",
+          });
         }
       } finally {
         if (!ignore) {
@@ -73,7 +77,7 @@ const Checkout = () => {
     return () => {
       ignore = true;
     };
-  }, []);
+  }, [showNotification]);
 
   // Handle input changes
   const handleChange = (e) => {
@@ -90,8 +94,6 @@ const Checkout = () => {
     setAddress(initialAddress);
     setEditingId(null);
     setShowForm(false);
-    setMessage("");
-    setError("");
   };
 
   // Add new address
@@ -99,15 +101,11 @@ const Checkout = () => {
     setAddress(initialAddress);
     setEditingId(null);
     setShowForm(true);
-    setMessage("");
-    setError("");
   };
 
   // Select address
   const handleSelectAddress = (id) => {
     setSelectedAddressId(id);
-    setMessage("");
-    setError("");
   };
 
   // Edit address
@@ -124,8 +122,6 @@ const Checkout = () => {
 
     setEditingId(item._id);
     setShowForm(true);
-    setMessage("");
-    setError("");
   };
 
   // Delete address
@@ -137,9 +133,6 @@ const Checkout = () => {
     if (!confirmed) return;
 
     try {
-      setError("");
-      setMessage("");
-
       await api.delete(`/addresses/${id}`);
 
       const updatedAddresses = savedAddresses.filter(
@@ -156,12 +149,17 @@ const Checkout = () => {
         resetForm();
       }
 
-      setMessage("Address deleted successfully!");
+      showNotification({
+        type: "success",
+        message: "Address deleted successfully!",
+      });
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          "Unable to delete address."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Unable to delete address.",
+      });
     }
   };
 
@@ -171,8 +169,6 @@ const Checkout = () => {
 
     try {
       setLoading(true);
-      setMessage("");
-      setError("");
 
       if (editingId) {
         const response = await api.put(
@@ -189,7 +185,11 @@ const Checkout = () => {
         );
 
         setSelectedAddressId(editingId);
-        setMessage("Address updated successfully!");
+
+        showNotification({
+          type: "success",
+          message: "Address updated successfully!",
+        });
       } else {
         const response = await api.post("/addresses", address);
 
@@ -201,17 +201,23 @@ const Checkout = () => {
         ]);
 
         setSelectedAddressId(newAddress._id);
-        setMessage("Address added successfully!");
+
+        showNotification({
+          type: "success",
+          message: "Address added successfully!",
+        });
       }
 
       setAddress(initialAddress);
       setEditingId(null);
       setShowForm(false);
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          "Unable to save address. Please try again."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Unable to save address. Please try again.",
+      });
     } finally {
       setLoading(false);
     }
@@ -220,19 +226,23 @@ const Checkout = () => {
   // Place COD Order
   const handlePlaceOrder = async () => {
     if (!selectedAddressId) {
-      setError("Please select a delivery address.");
+      showNotification({
+        type: "error",
+        message: "Please select a delivery address.",
+      });
       return;
     }
 
     if (cartItems.length === 0) {
-      setError("Your cart is empty.");
+      showNotification({
+        type: "error",
+        message: "Your cart is empty.",
+      });
       return;
     }
 
     try {
       setPlacingOrder(true);
-      setError("");
-      setMessage("");
 
       const orderData = {
         addressId: selectedAddressId,
@@ -254,15 +264,19 @@ const Checkout = () => {
           },
         });
       } else {
-        setError(
-          response.data.message || "Unable to place order."
-        );
+        showNotification({
+          type: "error",
+          message:
+            response.data.message || "Unable to place order.",
+        });
       }
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          "Order placement failed. Please try again."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Order placement failed. Please try again.",
+      });
     } finally {
       setPlacingOrder(false);
     }
@@ -452,10 +466,6 @@ const Checkout = () => {
                 required
               />
 
-              {error && (
-                <p className="checkout-error">{error}</p>
-              )}
-
               <div className="form-actions">
                 <button
                   type="submit"
@@ -478,14 +488,6 @@ const Checkout = () => {
                 </button>
               </div>
             </form>
-          )}
-
-          {message && (
-            <p className="checkout-success">{message}</p>
-          )}
-
-          {error && !showForm && (
-            <p className="checkout-error">{error}</p>
           )}
         </section>
 

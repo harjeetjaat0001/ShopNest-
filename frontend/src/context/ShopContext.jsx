@@ -1,7 +1,7 @@
 
-import { useEffect, useState } from "react";
-import { toast } from "react-toastify";
+import { useEffect, useState, useCallback } from "react";
 import { ShopContext } from "./ShopContextInstance";
+import Notification from "../components/common/Notification";
 
 export const ShopProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
@@ -14,7 +14,20 @@ export const ShopProvider = ({ children }) => {
     }
   });
 
-  // Save cart in localStorage
+  const [notification, setNotification] = useState(null);
+
+  const closeNotification = useCallback(() => {
+    setNotification(null);
+  }, []);
+
+  // Central notification function
+  const showNotification = useCallback((data) => {
+    setNotification({
+      ...data,
+      id: Date.now(),
+    });
+  }, []);
+
   useEffect(() => {
     localStorage.setItem("shopnest_cart", JSON.stringify(cartItems));
   }, [cartItems]);
@@ -22,12 +35,18 @@ export const ShopProvider = ({ children }) => {
   // Add product to cart
   const addToCart = (product, quantity = 1) => {
     if (!product || !product._id) {
-      toast.error("Invalid product!");
+      showNotification({
+        type: "error",
+        message: "Invalid product!",
+      });
       return;
     }
 
     if (product.stock <= 0) {
-      toast.error("This product is out of stock!");
+      showNotification({
+        type: "error",
+        message: "This product is out of stock!",
+      });
       return;
     }
 
@@ -41,7 +60,10 @@ export const ShopProvider = ({ children }) => {
     );
 
     if (existingItem && existingItem.quantity >= product.stock) {
-      toast.warning("Maximum available stock already added!");
+      showNotification({
+        type: "error",
+        message: "Maximum available stock already added!",
+      });
       return;
     }
 
@@ -74,7 +96,10 @@ export const ShopProvider = ({ children }) => {
       ];
     });
 
-    toast.success(`${product.name} added to cart!`);
+    showNotification({
+      type: "cart",
+      product,
+    });
   };
 
   // Increase quantity
@@ -86,7 +111,10 @@ export const ShopProvider = ({ children }) => {
     if (!item) return;
 
     if (item.quantity >= item.stock) {
-      toast.warning("Maximum available stock reached!");
+      showNotification({
+        type: "error",
+        message: "Maximum available stock reached!",
+      });
       return;
     }
 
@@ -97,8 +125,6 @@ export const ShopProvider = ({ children }) => {
           : item
       )
     );
-
-    toast.success("Quantity increased!");
   };
 
   // Decrease quantity
@@ -121,8 +147,6 @@ export const ShopProvider = ({ children }) => {
           : item
       )
     );
-
-    toast.info("Quantity decreased!");
   };
 
   // Remove product
@@ -137,7 +161,10 @@ export const ShopProvider = ({ children }) => {
       prevItems.filter((item) => item._id !== productId)
     );
 
-    toast.info("Product removed from cart!");
+    showNotification({
+      type: "info",
+      message: "Product removed from cart.",
+    });
   };
 
   // Clear cart
@@ -145,17 +172,19 @@ export const ShopProvider = ({ children }) => {
     if (cartItems.length === 0) return;
 
     setCartItems([]);
-    toast.info("Cart cleared successfully!");
+
+    showNotification({
+      type: "info",
+      message: "Cart cleared successfully.",
+    });
   };
 
-  // Calculate total
   const cartTotal = cartItems.reduce(
     (total, item) =>
       total + Number(item.price) * item.quantity,
     0
   );
 
-  // Calculate item count
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -172,9 +201,16 @@ export const ShopProvider = ({ children }) => {
         clearCart,
         cartTotal,
         cartCount,
+        showNotification,
       }}
     >
       {children}
+
+      <Notification
+        key={notification?.id || "empty"}
+        notification={notification}
+        onClose={closeNotification}
+      />
     </ShopContext.Provider>
   );
 };

@@ -1,0 +1,163 @@
+
+.shop-notification {
+  position: fixed;
+  top: 90px;
+  right: 24px;
+  z-index: 9999;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  padding: 17px;
+  background: #ffffff;
+  color: #171717;
+  border: 1px solid #eeeeee;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+  animation: notificationSlideIn 0.3s ease;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.notification-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.notification-status.success,
+.notification-status.cart {
+  color: #15803d;
+}
+
+.notification-status.error {
+  color: #dc2626;
+}
+
+.notification-status.info {
+  color: #2563eb;
+}
+
+.notification-header button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #555555;
+  cursor: pointer;
+  font-size: 17px;
+  transition: background 0.2s ease;
+}
+
+.notification-header button:hover {
+  background: #eaeaea;
+}
+
+.notification-product {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.notification-product img,
+.notification-placeholder {
+  width: 65px;
+  height: 70px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #f5f5f5;
+}
+
+.notification-placeholder {
+  display: grid;
+  place-items: center;
+  color: #999999;
+  font-size: 24px;
+}
+
+.notification-product-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.notification-product-info strong {
+  overflow: hidden;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notification-product-info span {
+  color: #777777;
+  font-size: 13px;
+}
+
+.notification-cart-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 16px;
+  padding: 11px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: #171717;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.notification-cart-link:hover {
+  background: #f97316;
+}
+
+.notification-message {
+  margin: 0;
+  color: #555555;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@keyframes notificationSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .shop-notification {
+    top: 75px;
+    right: 12px;
+    width: 320px;
+    max-width: calc(100vw - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shop-notification {
+    animation: none;
+  }
+}

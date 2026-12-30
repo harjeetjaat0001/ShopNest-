@@ -2,11 +2,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FaSave, FaArrowLeft, FaImage } from "react-icons/fa";
+import { useShop } from "../../context/useShop";
 import api from "../../services/api";
 import "./AddProduct.css";
 
 const AddProduct = () => {
   const navigate = useNavigate();
+  const { showNotification } = useShop();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -18,8 +20,6 @@ const AddProduct = () => {
 
   const [imageFile, setImageFile] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -33,22 +33,28 @@ const AddProduct = () => {
   const handleImageChange = (e) => {
     const file = e.target.files[0];
 
-    setError("");
-
     if (!file) {
       setImageFile(null);
       return;
     }
 
     if (!file.type.startsWith("image/")) {
-      setError("Please select a valid image.");
+      showNotification({
+        type: "error",
+        message: "Please select a valid image.",
+      });
+
       e.target.value = "";
       setImageFile(null);
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      setError("Image size 5MB se kam honi chahiye.");
+      showNotification({
+        type: "error",
+        message: "Image size 5MB se kam honi chahiye.",
+      });
+
       e.target.value = "";
       setImageFile(null);
       return;
@@ -61,8 +67,6 @@ const AddProduct = () => {
     e.preventDefault();
 
     setLoading(true);
-    setError("");
-    setSuccess("");
 
     try {
       let images = [];
@@ -85,7 +89,7 @@ const AddProduct = () => {
         });
       }
 
-      // Step 2: Create product with Cloudinary image URL
+      // Step 2: Create product
       const payload = {
         ...formData,
         price: Number(formData.price),
@@ -95,16 +99,21 @@ const AddProduct = () => {
 
       await api.post("/products/create", payload);
 
-      setSuccess("Product added successfully!");
+      showNotification({
+        type: "success",
+        message: "Product added successfully!",
+      });
 
       setTimeout(() => {
         navigate("/admin/products");
       }, 1000);
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        "Product add nahi ho paaya."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Product add nahi ho paaya.",
+      });
     } finally {
       setLoading(false);
     }
@@ -217,9 +226,6 @@ const AddProduct = () => {
 
           <small>Maximum image size: 5MB</small>
         </div>
-
-        {error && <p className="form-error">{error}</p>}
-        {success && <p className="form-success">{success}</p>}
 
         <button
           type="submit"

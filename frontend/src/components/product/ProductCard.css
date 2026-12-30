@@ -155,3 +155,27 @@
   }
 }
 
+.cart-toast {
+  margin: 0 12px 12px;
+  padding: 10px;
+  background: #eaf8ef;
+  color: #16834a;
+  border: 1px solid #b9e8c9;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  animation: toastAppear 0.25s ease;
+}
+
+@keyframes toastAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

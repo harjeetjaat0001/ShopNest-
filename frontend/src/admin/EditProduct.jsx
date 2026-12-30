@@ -2,12 +2,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { FaSave, FaArrowLeft, FaImage } from "react-icons/fa";
+import { useShop } from "../context/useShop";
 import api from "../services/api";
 import "./EditProduct.css";
 
 const EditProduct = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { showNotification } = useShop();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -21,8 +23,6 @@ const EditProduct = () => {
   const [currentImage, setCurrentImage] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -40,16 +40,18 @@ const EditProduct = () => {
 
         setCurrentImage(product.images?.[0]?.url || "");
       } catch (err) {
-        setError(
-          err.response?.data?.message || "Product load nahi hua."
-        );
+        showNotification({
+          type: "error",
+          message:
+            err.response?.data?.message || "Product load nahi hua.",
+        });
       } finally {
         setLoading(false);
       }
     };
 
     fetchProduct();
-  }, [id]);
+  }, [id, showNotification]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -62,7 +64,6 @@ const EditProduct = () => {
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
-    setError("");
 
     if (!file) {
       setImageFile(null);
@@ -70,14 +71,24 @@ const EditProduct = () => {
     }
 
     if (!file.type.startsWith("image/")) {
-      setError("Please select a valid image.");
+      showNotification({
+        type: "error",
+        message: "Please select a valid image.",
+      });
+
       e.target.value = "";
+      setImageFile(null);
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      setError("Image size 5MB se kam honi chahiye.");
+      showNotification({
+        type: "error",
+        message: "Image size 5MB se kam honi chahiye.",
+      });
+
       e.target.value = "";
+      setImageFile(null);
       return;
     }
 
@@ -88,8 +99,6 @@ const EditProduct = () => {
     e.preventDefault();
 
     setSaving(true);
-    setError("");
-    setSuccess("");
 
     try {
       let updatedImages;
@@ -127,16 +136,21 @@ const EditProduct = () => {
 
       await api.put(`/products/${id}`, payload);
 
-      setSuccess("Product updated successfully!");
+      showNotification({
+        type: "success",
+        message: "Product updated successfully!",
+      });
 
       setTimeout(() => {
         navigate("/admin/products");
       }, 1000);
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-        "Product update nahi ho paaya."
-      );
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message ||
+          "Product update nahi ho paaya.",
+      });
     } finally {
       setSaving(false);
     }
@@ -249,6 +263,7 @@ const EditProduct = () => {
           )}
 
           <label>Choose New Image (Optional)</label>
+
           <input
             type="file"
             accept="image/*"
@@ -263,9 +278,6 @@ const EditProduct = () => {
 
           <small>Maximum image size: 5MB</small>
         </div>
-
-        {error && <p className="form-error">{error}</p>}
-        {success && <p className="form-success">{success}</p>}
 
         <button
           type="submit"

@@ -2,13 +2,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaEdit, FaTrash, FaPlus } from "react-icons/fa";
+import { useShop } from "../../context/useShop";
 import api from "../../services/api";
 import "./Products.css";
-import "./EditProduct.css";
 import ProductTableSkeleton from "../components/Skeleton/ProductTableSkeleton";
 import "../components/Skeleton/ProductTableSkeleton.css";
 
 const Products = () => {
+  const { showNotification } = useShop();
+
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -55,8 +57,17 @@ const Products = () => {
       setProducts((prev) =>
         prev.filter((product) => product._id !== id)
       );
+
+      showNotification({
+        type: "success",
+        message: "Product deleted successfully.",
+      });
     } catch (err) {
-      alert(err.response?.data?.message || "Product delete failed.");
+      showNotification({
+        type: "error",
+        message:
+          err.response?.data?.message || "Product delete failed.",
+      });
     }
   };
 
