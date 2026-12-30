@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import api from "../../services/api";
 import "./Orders.css";
 
@@ -11,19 +11,70 @@ const ORDER_STATUSES = [
   "CANCELLED",
 ];
 
+const OrderSkeleton = () => (
+  <div className="order-skeleton-block skeleton-pulse" />
+);
+
+const renderTableSkeleton = () => (
+  <table className="admin-orders-table">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Products</th>
+        <th>Total</th>
+        <th>Payment</th>
+        <th>Order Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {Array.from({ length: 6 }).map((_, index) => (
+        <tr key={index} className="orders-skeleton-row">
+          <td><OrderSkeleton /></td>
+
+          <td>
+            <div className="skeleton-stack">
+              <OrderSkeleton />
+              <OrderSkeleton />
+            </div>
+          </td>
+
+          <td>
+            <div className="skeleton-stack">
+              <OrderSkeleton />
+              <OrderSkeleton />
+            </div>
+          </td>
+
+          <td><OrderSkeleton /></td>
+
+          <td>
+            <div className="skeleton-stack">
+              <OrderSkeleton />
+              <OrderSkeleton />
+            </div>
+          </td>
+
+          <td><OrderSkeleton /></td>
+          <td><OrderSkeleton /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);
+
 const Orders = () => {
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [updatingId, setUpdatingId] = useState("");
 
   // Fetch orders from backend
-  const fetchOrders = async (showLoading = true) => {
+  const fetchOrders = useCallback(async () => {
     try {
-      if (showLoading) {
-        setLoading(true);
-      }
-
       setError("");
 
       const response = await api.get("/orders/admin/all");
@@ -31,14 +82,11 @@ const Orders = () => {
       setOrders(response.data.orders || []);
     } catch (err) {
       setError(
-        err.response?.data?.message || "Unable to load orders."
+        err.response?.data?.message ||
+        "Unable to load orders."
       );
-    } finally {
-      if (showLoading) {
-        setLoading(false);
-      }
     }
-  };
+  }, []);
 
   // Initial API call
   useEffect(() => {
@@ -55,7 +103,7 @@ const Orders = () => {
         if (isMounted) {
           setError(
             err.response?.data?.message ||
-              "Unable to load orders."
+            "Unable to load orders."
           );
         }
       } finally {
@@ -71,6 +119,17 @@ const Orders = () => {
       isMounted = false;
     };
   }, []);
+
+  // Refresh orders
+  const handleRefresh = async () => {
+    setRefreshing(true);
+
+    try {
+      await fetchOrders();
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   // Update order status
   const handleStatusChange = async (orderId, orderStatus) => {
@@ -92,14 +151,14 @@ const Orders = () => {
     } catch (err) {
       alert(
         err.response?.data?.message ||
-          "Unable to update order status."
+        "Unable to update order status."
       );
     } finally {
       setUpdatingId("");
     }
   };
 
-  // Calculate order statistics
+  // Order statistics
   const pendingOrders = orders.filter(
     (order) => order.orderStatus === "PLACED"
   ).length;
@@ -124,10 +183,10 @@ const Orders = () => {
 
         <button
           className="orders-refresh-btn"
-          onClick={() => fetchOrders()}
-          disabled={loading}
+          onClick={handleRefresh}
+          disabled={loading || refreshing}
         >
-          {loading ? "Loading..." : "Refresh Orders"}
+          {refreshing ? "Refreshing..." : "Refresh Orders"}
         </button>
       </div>
 
@@ -141,25 +200,41 @@ const Orders = () => {
       {/* Statistics */}
       <div className="orders-stats">
 
-        <div className="orders-stat-card">
-          <span>Total Orders</span>
-          <h2>{orders.length}</h2>
-        </div>
+        {loading ? (
+          Array.from({ length: 4 }).map((_, index) => (
+            <div
+              className="orders-stat-card orders-stat-skeleton"
+              key={index}
+            >
+              <OrderSkeleton />
+              <div className="stat-number-skeleton">
+                <OrderSkeleton />
+              </div>
+            </div>
+          ))
+        ) : (
+          <>
+            <div className="orders-stat-card">
+              <span>Total Orders</span>
+              <h2>{orders.length}</h2>
+            </div>
 
-        <div className="orders-stat-card pending">
-          <span>Pending Orders</span>
-          <h2>{pendingOrders}</h2>
-        </div>
+            <div className="orders-stat-card pending">
+              <span>Pending Orders</span>
+              <h2>{pendingOrders}</h2>
+            </div>
 
-        <div className="orders-stat-card confirmed">
-          <span>Confirmed Orders</span>
-          <h2>{confirmedOrders}</h2>
-        </div>
+            <div className="orders-stat-card confirmed">
+              <span>Confirmed Orders</span>
+              <h2>{confirmedOrders}</h2>
+            </div>
 
-        <div className="orders-stat-card delivered">
-          <span>Delivered Orders</span>
-          <h2>{deliveredOrders}</h2>
-        </div>
+            <div className="orders-stat-card delivered">
+              <span>Delivered Orders</span>
+              <h2>{deliveredOrders}</h2>
+            </div>
+          </>
+        )}
 
       </div>
 
@@ -168,13 +243,14 @@ const Orders = () => {
 
         <div className="orders-table-heading">
           <h2>All Orders</h2>
-          <span>{orders.length} Orders</span>
+
+          <span>
+            {loading ? "Loading..." : `${orders.length} Orders`}
+          </span>
         </div>
 
         {loading ? (
-          <div className="orders-loading">
-            Loading orders...
-          </div>
+          renderTableSkeleton()
         ) : orders.length === 0 ? (
           <p className="table-message">
             No orders found.
@@ -234,8 +310,7 @@ const Orders = () => {
                   </td>
 
                   <td className="order-amount">
-                    ₹
-                    {order.totalAmount?.toLocaleString("en-IN")}
+                    ₹{order.totalAmount?.toLocaleString("en-IN")}
                   </td>
 
                   <td>
