@@ -1,20 +1,20 @@
-
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { FiFilter, FiX } from "react-icons/fi";
+
 import api from "../services/api";
 import ProductCard from "../components/product/ProductCard";
-import "./Products.css";
 import ProductSkeleton from "../components/product/ProductSkeleton";
+
+import "./Products.css";
 import "../components/product/ProductSkeleton.css";
 
 const getCategoryFromPath = (pathname) => {
-  const categories = {
-    "/mens": "Men",
-    "/womens": "Women",
-    "/kids": "Kids",
-  };
+  if (pathname.includes("/mens")) return "Men";
+  if (pathname.includes("/womens")) return "Women";
+  if (pathname.includes("/kids")) return "Kids";
 
-  return categories[pathname] || "";
+  return "";
 };
 
 const Products = () => {
@@ -28,80 +28,80 @@ const Products = () => {
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [sort, setSort] = useState("");
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+
   const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const activeCategory = categoryFromPath || selectedCategory;
 
-  // Debounced Search
+  // Debounce search
   useEffect(() => {
     const timer = setTimeout(() => {
-      setDebouncedSearch(search.trim());
+      setDebouncedSearch(search);
     }, 500);
 
     return () => clearTimeout(timer);
   }, [search]);
 
-  // Fetch Products
+  // Fetch products
   useEffect(() => {
-    let isMounted = true;
-
     const fetchProducts = async () => {
       try {
+        setLoading(true);
+        setError("");
+
         const response = await api.get("/products", {
           params: {
-            search: debouncedSearch || undefined,
+            search: debouncedSearch,
           },
         });
 
-        const productData = response.data.products || response.data;
+        const productData =
+          response.data.products || response.data;
 
-        if (isMounted) {
-          setProducts(Array.isArray(productData) ? productData : []);
-          setError("");
-        }
+        setProducts(
+          Array.isArray(productData) ? productData : []
+        );
       } catch (err) {
-        if (isMounted) {
-          setError(
-            err.response?.data?.message || "Products load nahi hue."
-          );
-        }
+        console.error("Products fetch error:", err);
+
+        setError(
+          err.response?.data?.message ||
+            "Unable to load products. Please try again."
+        );
       } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
+        setLoading(false);
       }
     };
 
     fetchProducts();
-
-    return () => {
-      isMounted = false;
-    };
   }, [debouncedSearch]);
 
-  // Category, Price Filtering and Sorting
+  // Filter products
   const filteredProducts = products
     .filter((product) => {
-      const productCategory = String(product.category || "")
-        .trim()
-        .toLowerCase();
+      if (!activeCategory) return true;
 
-      const selected = activeCategory.trim().toLowerCase();
-
-      const matchesCategory =
-        !selected || productCategory === selected;
-
+      return (
+        product.category?.toLowerCase() ===
+        activeCategory.toLowerCase()
+      );
+    })
+    .filter((product) => {
       const price = Number(product.price);
 
-      const matchesMin =
-        minPrice === "" || price >= Number(minPrice);
+      if (minPrice !== "" && price < Number(minPrice)) {
+        return false;
+      }
 
-      const matchesMax =
-        maxPrice === "" || price <= Number(maxPrice);
+      if (maxPrice !== "" && price > Number(maxPrice)) {
+        return false;
+      }
 
-      return matchesCategory && matchesMin && matchesMax;
+      return true;
     })
     .sort((a, b) => {
       if (sort === "low-high") {
@@ -113,12 +113,22 @@ const Products = () => {
       }
 
       if (sort === "name") {
-        return a.name.localeCompare(b.name);
+        return (a.name || "").localeCompare(b.name || "");
       }
 
       return 0;
     });
 
+  // Count active filters
+  const activeFilterCount = [
+    search.trim() !== "",
+    selectedCategory !== "" && !categoryFromPath,
+    minPrice !== "",
+    maxPrice !== "",
+    sort !== "",
+  ].filter(Boolean).length;
+
+  // Clear filters
   const clearFilters = () => {
     setSearch("");
     setSelectedCategory("");
@@ -127,103 +137,238 @@ const Products = () => {
     setSort("");
   };
 
+  const closeFilters = () => {
+    setFiltersOpen(false);
+  };
+
   return (
-    <main className="products-page">
-      <h1>
-        {categoryFromPath
-          ? `${categoryFromPath} Products`
-          : "Our Products"}
-      </h1>
+    <div className="products-page">
+      <div className="products-heading">
+        <div>
+          <h1>
+            {categoryFromPath
+              ? `${categoryFromPath}'s Collection`
+              : "Our Products"}
+          </h1>
 
-      <p className="products-subtitle">
-        Explore the ShopNest collection
-      </p>
-
-      <div className="product-filters">
-        <input
-          type="search"
-          placeholder="Search products..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-
-        <select
-          value={activeCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
-          disabled={Boolean(categoryFromPath)}
-        >
-          <option value="">All Categories</option>
-          <option value="Men">Men</option>
-          <option value="Women">Women</option>
-          <option value="Kids">Kids</option>
-          <option value="Electronics">Electronics</option>
-          <option value="Accessories">Accessories</option>
-        </select>
-
-        <input
-          type="number"
-          min="0"
-          placeholder="Min price"
-          value={minPrice}
-          onChange={(e) => setMinPrice(e.target.value)}
-        />
-
-        <input
-          type="number"
-          min="0"
-          placeholder="Max price"
-          value={maxPrice}
-          onChange={(e) => setMaxPrice(e.target.value)}
-        />
-
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-        >
-          <option value="">Sort By</option>
-          <option value="low-high">Price: Low to High</option>
-          <option value="high-low">Price: High to Low</option>
-          <option value="name">Name: A to Z</option>
-        </select>
-
-        <button
-          type="button"
-          onClick={clearFilters}
-          className="clear-filters-button"
-        >
-          Clear Filters
-        </button>
+          <p>Explore our latest collection</p>
+        </div>
       </div>
 
-     {loading && <ProductSkeleton />}
+      {/* Toolbar */}
+      <div className="products-toolbar">
+        <button
+          type="button"
+          className={`filter-trigger ${
+            activeFilterCount > 0 ? "has-active-filters" : ""
+          }`}
+          onClick={() => setFiltersOpen(true)}
+          aria-expanded={filtersOpen}
+          aria-controls="product-filter-drawer"
+        >
+          <FiFilter size={18} />
+          <span>Filter & Sort</span>
 
-      {!loading && error && (
-        <p className="products-error">{error}</p>
-      )}
-
-      {!loading && !error && (
-        <>
-          <p className="products-count">
-            {filteredProducts.length} products found
-          </p>
-
-          {filteredProducts.length > 0 ? (
-            <div className="products-grid">
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product._id}
-                  product={product}
-                />
-              ))}
-            </div>
-          ) : (
-            <p className="empty-products">
-              No products found.
-            </p>
+          {activeFilterCount > 0 && (
+            <span className="active-filter-count">
+              {activeFilterCount}
+            </span>
           )}
-        </>
+        </button>
+
+        <div className="toolbar-right">
+          <span className="toolbar-result-count">
+            {loading
+              ? "Loading..."
+              : `${filteredProducts.length} products`}
+          </span>
+
+          {activeFilterCount > 0 && (
+            <button
+              type="button"
+              className="toolbar-clear-button"
+              onClick={clearFilters}
+            >
+              Clear All
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Drawer backdrop */}
+      {filtersOpen && (
+        <div
+          className="filter-drawer-backdrop"
+          onClick={closeFilters}
+        />
       )}
-    </main>
+
+      {/* Filter drawer */}
+      <aside
+        id="product-filter-drawer"
+        className={`product-filters ${
+          filtersOpen ? "drawer-open" : ""
+        }`}
+        aria-hidden={!filtersOpen}
+      >
+        <div className="filter-drawer-header">
+          <div>
+            <h2>Filters</h2>
+            <p>Refine your product search</p>
+          </div>
+
+          <button
+            type="button"
+            className="filter-close-button"
+            onClick={closeFilters}
+            aria-label="Close filters"
+          >
+            <FiX size={22} />
+          </button>
+        </div>
+
+        <div className="filter-drawer-content">
+          {/* Search */}
+          <div className="filter-group">
+            <label htmlFor="product-search">
+              Search Products
+            </label>
+
+            <input
+              id="product-search"
+              type="text"
+              placeholder="Search products..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+          {/* Category */}
+          {!categoryFromPath && (
+            <div className="filter-group">
+              <label htmlFor="product-category">
+                Category
+              </label>
+
+              <select
+                id="product-category"
+                value={selectedCategory}
+                onChange={(e) =>
+                  setSelectedCategory(e.target.value)
+                }
+              >
+                <option value="">All Categories</option>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Kids">Kids</option>
+              </select>
+            </div>
+          )}
+
+          {/* Price */}
+          <div className="filter-group">
+            <label>Price Range</label>
+
+            <div className="price-inputs">
+              <input
+                type="number"
+                min="0"
+                placeholder="Min price"
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value)}
+              />
+
+              <span>to</span>
+
+              <input
+                type="number"
+                min="0"
+                placeholder="Max price"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value)}
+              />
+            </div>
+          </div>
+
+          {/* Sort */}
+          <div className="filter-group">
+            <label htmlFor="product-sort">
+              Sort By
+            </label>
+
+            <select
+              id="product-sort"
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+            >
+              <option value="">Default Sorting</option>
+              <option value="low-high">
+                Price: Low to High
+              </option>
+              <option value="high-low">
+                Price: High to Low
+              </option>
+              <option value="name">
+                Name: A to Z
+              </option>
+            </select>
+          </div>
+        </div>
+
+        {/* Drawer footer */}
+        <div className="filter-drawer-footer">
+          <button
+            type="button"
+            className="drawer-clear-button"
+            onClick={clearFilters}
+          >
+            Clear All
+          </button>
+
+          <button
+            type="button"
+            className="drawer-apply-button"
+            onClick={closeFilters}
+          >
+            Apply Filters
+          </button>
+        </div>
+      </aside>
+
+      {/* Products */}
+      {loading ? (
+        <div className="products-grid">
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
+            <ProductSkeleton key={item} />
+          ))}
+        </div>
+      ) : error ? (
+        <div className="products-error">
+          <p>{error}</p>
+        </div>
+      ) : filteredProducts.length === 0 ? (
+        <div className="no-products">
+          <h2>No products found</h2>
+          <p>Try changing your search or filters.</p>
+
+          <button
+            type="button"
+            onClick={clearFilters}
+          >
+            Clear Filters
+          </button>
+        </div>
+      ) : (
+        <div className="products-grid">
+          {filteredProducts.map((product) => (
+            <ProductCard
+              key={product._id}
+              product={product}
+            />
+          ))}
+        </div>
+      )}
+    </div>
   );
 };
 
