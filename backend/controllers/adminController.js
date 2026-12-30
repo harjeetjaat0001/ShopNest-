@@ -79,3 +79,45 @@ export const getRecentOrders = async (req, res) => {
     });
   }
 };
+
+
+// Get All Registered Customers
+export const getAllUsers = async (req, res) => {
+  try {
+    const search = String(req.query.search || "").trim();
+
+    const filter = {
+      role: "user",
+    };
+
+    if (search) {
+      const escapedSearch = search.replace(
+        /[.*+?^${}()|[\]\\]/g,
+        "\\$&"
+      );
+
+      filter.$or = [
+        { name: { $regex: escapedSearch, $options: "i" } },
+        { email: { $regex: escapedSearch, $options: "i" } },
+      ];
+    }
+
+    const users = await User.find(filter)
+      .select("name email role isVerified createdAt")
+      .sort({ createdAt: -1 })
+      .lean();
+
+    res.status(200).json({
+      success: true,
+      totalUsers: users.length,
+      users,
+    });
+  } catch (error) {
+    console.error("Get All Users Error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch users",
+    });
+  }
+};

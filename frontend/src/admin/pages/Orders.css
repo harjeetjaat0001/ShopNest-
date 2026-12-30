@@ -1,0 +1,272 @@
+
+.admin-orders {
+  width: 100%;
+}
+
+.orders-refresh-btn {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #f97316;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.orders-refresh-btn:hover {
+  background: #ea580c;
+}
+
+.orders-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.orders-stat-card {
+  background: #fff;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border: 1px solid #eee;
+}
+
+.orders-stat-card span {
+  color: #777;
+  font-size: 14px;
+}
+
+.orders-stat-card h2 {
+  margin-top: 12px;
+  font-size: 27px;
+  color: #202938;
+}
+
+.orders-stat-card.pending {
+  border-left: 4px solid #f59e0b;
+}
+
+.orders-stat-card.confirmed {
+  border-left: 4px solid #2563eb;
+}
+
+.orders-stat-card.delivered {
+  border-left: 4px solid #16a34a;
+}
+
+.orders-table-container {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  overflow-x: auto;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.orders-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.orders-table-heading h2 {
+  font-size: 18px;
+  color: #202938;
+}
+
+.orders-table-heading span {
+  font-size: 13px;
+  color: #777;
+}
+
+.admin-orders-table {
+  width: 100%;
+  min-width: 1000px;
+  border-collapse: collapse;
+}
+
+.admin-orders-table th,
+.admin-orders-table td {
+  padding: 15px 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+.admin-orders-table th {
+  background: #f8fafc;
+  color: #555;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.admin-orders-table td {
+  color: #444;
+  font-size: 13px;
+}
+
+.order-id {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.order-customer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.order-customer strong {
+  color: #202938;
+}
+
+.order-customer small {
+  color: #888;
+}
+
+.order-products {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-width: 180px;
+}
+
+.order-product-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.order-product-item span {
+  font-weight: 600;
+  color: #333;
+}
+
+.order-product-item small {
+  color: #888;
+}
+
+.order-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.order-payment {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.payment-badge {
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.payment-badge.pending {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.payment-badge.paid {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.payment-badge.failed {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.order-status-select {
+  padding: 8px 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+
+.order-status-select.placed {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.order-status-select.confirmed {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.order-status-select.shipped {
+  background: #f3e8ff;
+  color: #7e22ce;
+}
+
+.order-status-select.delivered {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.order-status-select.cancelled {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.updating-text {
+  display: block;
+  margin-top: 5px;
+  color: #777;
+}
+
+.order-date {
+  white-space: nowrap;
+  color: #666;
+}
+
+.orders-loading,
+.orders-error {
+  padding: 25px;
+  text-align: center;
+  background: #fff;
+  border-radius: 10px;
+  color: #555;
+}
+
+.orders-error {
+  margin-bottom: 18px;
+  color: #dc2626;
+}
+
+@media (max-width: 1000px) {
+  .orders-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .orders-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .orders-stat-card {
+    padding: 15px;
+  }
+
+  .orders-stat-card h2 {
+    font-size: 22px;
+  }
+
+  .orders-refresh-btn {
+    width: 100%;
+  }
+
+  .orders-table-container {
+    padding: 12px;
+  }
+}

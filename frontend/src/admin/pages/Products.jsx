@@ -7,6 +7,7 @@ import "./Products.css";
 import "./EditProduct.css";
 import ProductTableSkeleton from "../components/Skeleton/ProductTableSkeleton";
 import "../components/Skeleton/ProductTableSkeleton.css";
+
 const Products = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -18,7 +19,6 @@ const Products = () => {
     const fetchProducts = async () => {
       try {
         const response = await api.get("/products");
-
         const productData = response.data.products || response.data;
 
         if (isMounted) {
@@ -31,9 +31,7 @@ const Products = () => {
           );
         }
       } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
+        if (isMounted) setLoading(false);
       }
     };
 
@@ -62,83 +60,120 @@ const Products = () => {
     }
   };
 
+  const ProductImage = ({ product }) =>
+    product.images?.[0]?.url ? (
+      <img src={product.images[0].url} alt={product.name} />
+    ) : (
+      <div className="no-product-image">No Image</div>
+    );
+
+  const ProductActions = ({ product }) => (
+    <div className="product-actions">
+      <Link
+        to={`/admin/products/edit/${product._id}`}
+        className="edit-product"
+        title="Edit Product"
+        aria-label={`Edit ${product.name}`}
+      >
+        <FaEdit />
+      </Link>
+
+      <button
+        type="button"
+        className="delete-product"
+        onClick={() => handleDelete(product._id)}
+        title="Delete Product"
+        aria-label={`Delete ${product.name}`}
+      >
+        <FaTrash />
+      </button>
+    </div>
+  );
+
   return (
     <div className="admin-products">
-      <div className="admin-page-heading">
+      <div className="admin-page-heading products-page-heading">
         <div>
           <h1>Products</h1>
           <p>Manage your store products.</p>
         </div>
 
         <Link to="/admin/add-product" className="add-product-btn">
-          <FaPlus /> Add Product
+          <FaPlus />
+          Add Product
         </Link>
       </div>
 
       <div className="products-table-container">
         {loading ? (
-         <ProductTableSkeleton />
+          <ProductTableSkeleton />
         ) : error ? (
           <p className="table-message error">{error}</p>
         ) : products.length === 0 ? (
           <p className="table-message">No products found.</p>
         ) : (
-          <table className="admin-products-table">
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Category</th>
-                <th>Price</th>
-                <th>Stock</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
+          <>
+            {/* Desktop Table */}
+            <div className="products-desktop-table">
+              <table className="admin-products-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
 
-            <tbody>
+                <tbody>
+                  {products.map((product) => (
+                    <tr key={product._id}>
+                      <td>
+                        <div className="admin-product-info">
+                          <ProductImage product={product} />
+                          <span>{product.name}</span>
+                        </div>
+                      </td>
+
+                      <td>{product.category}</td>
+                      <td>₹{product.price}</td>
+                      <td>{product.stock}</td>
+
+                      <td>
+                        <ProductActions product={product} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Mobile Product Cards */}
+            <div className="products-mobile-list">
               {products.map((product) => (
-                <tr key={product._id}>
-                  <td>
-                    <div className="admin-product-info">
-                      {product.images?.[0]?.url ? (
-                        <img
-                          src={product.images[0].url}
-                          alt={product.name}
-                        />
-                      ) : (
-                        <div className="no-product-image">No Image</div>
-                      )}
+                <div className="mobile-product-card" key={product._id}>
+                  <div className="mobile-product-top">
+                    <ProductImage product={product} />
 
-                      <span>{product.name}</span>
+                    <div className="mobile-product-details">
+                      <h3>{product.name}</h3>
+                      <p>{product.category}</p>
+                      <strong>₹{product.price}</strong>
                     </div>
-                  </td>
+                  </div>
 
-                  <td>{product.category}</td>
-                  <td>₹{product.price}</td>
-                  <td>{product.stock}</td>
+                  <div className="mobile-product-bottom">
+                    <span>
+                      Stock: <strong>{product.stock}</strong>
+                    </span>
 
-                  <td>
-                    <div className="product-actions">
-                      <Link
-                        to={`/admin/products/edit/${product._id}`}
-                        className="edit-product"
-                        title="Edit Product"
-                      >
-                        <FaEdit />
-                      </Link>
-
-                      <button
-                        className="delete-product"
-                        onClick={() => handleDelete(product._id)}
-                        title="Delete Product"
-                      >
-                        <FaTrash />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                    <ProductActions product={product} />
+                  </div>
+                </div>
               ))}
-            </tbody>
-          </table>
+            </div>
+          </>
         )}
       </div>
     </div>

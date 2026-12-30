@@ -10,6 +10,27 @@
   border-bottom: 1px solid #eee;
 }
 
+.admin-navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.admin-menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: #fff2e9;
+  color: #f97316;
+  font-size: 22px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .admin-navbar-title h2 {
   margin: 0;
   font-size: 23px;
@@ -31,11 +52,20 @@
 .admin-notification {
   border: none;
   background: #f4f6fa;
+  color: #333;
   width: 40px;
   height: 40px;
   border-radius: 50%;
   font-size: 18px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-notification:hover {
+  color: #f97316;
+  background: #fff2e9;
 }
 
 .admin-profile {
@@ -47,8 +77,8 @@
 .admin-profile-icon {
   width: 42px;
   height: 42px;
-  background: #e8efff;
-  color: #2874f0;
+  background: #fff2e9;
+  color: #f97316;
   border-radius: 50%;
   display: flex;
   justify-content: center;
@@ -72,16 +102,58 @@
   margin-top: 3px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .admin-navbar {
-    padding: 15px;
+    min-height: 75px;
+    padding: 12px 18px;
+  }
+
+  .admin-menu-toggle {
+    display: flex;
   }
 
   .admin-navbar-title h2 {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .admin-navbar-actions {
-    gap: 10px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-navbar {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .admin-navbar-left {
+    gap: 9px;
+  }
+
+  .admin-navbar-title h2 {
+    font-size: 17px;
+  }
+
+  .admin-navbar-title p {
+    font-size: 10px;
+  }
+
+  .admin-navbar-actions {
+    gap: 8px;
+  }
+
+  .admin-profile-info {
+    display: none;
+  }
+
+  .admin-profile-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .admin-notification {
+    width: 36px;
+    height: 36px;
   }
 }

@@ -1,10 +1,15 @@
 
 import { useLocation } from "react-router-dom";
-import { FiUser, FiBell } from "react-icons/fi";
+import {
+  FiUser,
+  FiBell,
+  FiMenu,
+  FiX,
+} from "react-icons/fi";
 import { useAuth } from "../../context/useAuth";
 import "./AdminNavbar.css";
 
-const AdminNavbar = () => {
+const AdminNavbar = ({ onMenuToggle, sidebarOpen }) => {
   const location = useLocation();
   const { user } = useAuth();
 
@@ -22,13 +27,28 @@ const AdminNavbar = () => {
 
   return (
     <header className="admin-navbar">
-      <div className="admin-navbar-title">
-        <h2>{getPageTitle()}</h2>
-        <p>Welcome to ShopNest Admin Panel</p>
+      <div className="admin-navbar-left">
+        <button
+          type="button"
+          className="admin-menu-toggle"
+          onClick={onMenuToggle}
+          aria-label={sidebarOpen ? "Close menu" : "Open menu"}
+        >
+          {sidebarOpen ? <FiX /> : <FiMenu />}
+        </button>
+
+        <div className="admin-navbar-title">
+          <h2>{getPageTitle()}</h2>
+          <p>Welcome to ShopNest Admin Panel</p>
+        </div>
       </div>
 
       <div className="admin-navbar-actions">
-        <button type="button" className="admin-notification">
+        <button
+          type="button"
+          className="admin-notification"
+          aria-label="Notifications"
+        >
           <FiBell />
         </button>
 
@@ -37,7 +57,7 @@ const AdminNavbar = () => {
             <FiUser />
           </div>
 
-          <div>
+          <div className="admin-profile-info">
             <strong>{user?.name || "Admin"}</strong>
             <span>Administrator</span>
           </div>

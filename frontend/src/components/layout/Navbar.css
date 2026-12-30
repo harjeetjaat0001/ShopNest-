@@ -1,157 +1,287 @@
 
 .navbar {
   width: 100%;
-  min-height: 75px;
-  padding: 15px 7%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   background: #ffffff;
-  border-bottom: 1px solid #eeeeee;
-  gap: 25px;
   position: sticky;
   top: 0;
   z-index: 1000;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
+.navbar-top {
+  min-height: 76px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* Logo */
 .navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #111827;
   font-size: 27px;
   font-weight: 800;
-  color: #171717;
   white-space: nowrap;
 }
 
-.navbar-logo span {
-  color: #ff4141;
+.navbar-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f97316;
+  font-size: 34px;
 }
 
+.navbar-brand-name span {
+  color: #f97316;
+}
+
+/* Desktop Navigation */
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 27px;
 }
 
-.navbar-links a {
-  color: #555555;
+.navbar-links a,
+.mobile-navbar-links a {
+  color: #374151;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   position: relative;
   transition: color 0.2s ease;
 }
 
 .navbar-links a:hover,
-.navbar-links a.active {
-  color: #ff4141;
+.navbar-links a.active,
+.mobile-navbar-links a:hover,
+.mobile-navbar-links a.active {
+  color: #f97316;
 }
 
 .navbar-links a.active::after {
   content: "";
   position: absolute;
-  width: 100%;
-  height: 2px;
-  background: #ff4141;
-  bottom: -8px;
+  bottom: -9px;
   left: 0;
+  width: 100%;
+  height: 3px;
+  background: #f97316;
+  border-radius: 5px;
 }
 
+/* Actions */
 .navbar-actions {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
-.login-button {
+.navbar-user {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 10px 18px;
-  border: 1px solid #dddddd;
-  border-radius: 25px;
-  color: #333333;
+  color: #1f2937;
   font-size: 14px;
-  transition: all 0.2s ease;
+  font-weight: 600;
 }
 
-.login-button:hover {
-  border-color: #ff4141;
-  color: #ff4141;
-}
-
-.cart-button {
-  position: relative;
-  font-size: 23px;
-  color: #222222;
+.navbar-action-button {
   display: flex;
   align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.navbar-action-button:hover {
+  background: #f97316;
+  border-color: #f97316;
+  color: #ffffff;
+}
+
+/* Cart */
+.cart-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #111827;
+  font-size: 24px;
+  padding: 5px;
 }
 
 .cart-button:hover {
-  color: #ff4141;
+  color: #f97316;
 }
 
 .cart-count {
   position: absolute;
-  top: -9px;
-  right: -10px;
-  background: #ff4141;
-  color: white;
-  border-radius: 50%;
-  font-size: 10px;
+  top: -5px;
+  right: -7px;
   width: 18px;
   height: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: #f97316;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 700;
 }
 
-@media (max-width: 850px) {
-  .navbar {
-    padding: 15px 4%;
-    flex-wrap: wrap;
-  }
-
-  .navbar-links {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 22px;
-    flex-wrap: wrap;
-  }
+/* Mobile Toggle */
+.navbar-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #111827;
+  font-size: 27px;
+  cursor: pointer;
 }
 
-@media (max-width: 480px) {
-  .navbar-logo {
-    font-size: 22px;
-  }
+/* Mobile Navigation */
+.mobile-navbar-links {
+  display: none;
+}
 
-  .navbar-actions {
-    gap: 14px;
-  }
-
-  .login-button {
-    padding: 8px 12px;
+/* Tablet */
+@media (max-width: 900px) {
+  .navbar-top {
+    padding: 12px 3%;
+    gap: 15px;
   }
 
   .navbar-links {
     gap: 15px;
   }
 
-  .navbar-links a {
-    font-size: 13px;
+  .navbar-actions {
+    gap: 10px;
+  }
+
+  .navbar-logo {
+    font-size: 23px;
   }
 }
-.navbar-user {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 600;
-  color: #222;
+
+/* Mobile */
+@media (max-width: 700px) {
+  .navbar-top {
+    min-height: 65px;
+    padding: 10px 4%;
+    gap: 10px;
+  }
+
+  .navbar-logo {
+    font-size: 23px;
+    gap: 6px;
+  }
+
+  .navbar-logo-icon {
+    font-size: 29px;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 13px;
+  }
+
+  .navbar-user {
+    display: none;
+  }
+
+  .navbar-action-button {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .cart-button {
+    font-size: 22px;
+  }
+
+  .navbar-menu-toggle {
+    display: flex;
+  }
+
+  .mobile-navbar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 5%;
+    background: #ffffff;
+    border-top: 1px solid transparent;
+    transition:
+      max-height 0.3s ease,
+      padding 0.3s ease;
+  }
+
+  .mobile-navbar-links.show {
+    max-height: 350px;
+    padding: 10px 5% 18px;
+    border-top-color: #e5e7eb;
+  }
+
+  .mobile-navbar-links a {
+    padding: 12px 5px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 15px;
+  }
+
+  .mobile-navbar-links a:last-child {
+    border-bottom: none;
+  }
 }
 
-.navbar-actions .login-button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  font: inherit;
+/* Small Phones */
+@media (max-width: 380px) {
+  .navbar-logo {
+    font-size: 20px;
+  }
+
+  .navbar-logo-icon {
+    font-size: 25px;
+  }
+
+  .navbar-actions {
+    gap: 9px;
+  }
+
+  .navbar-action-button {
+    padding: 6px 8px;
+  }
+
+  .logout-button span,
+  .navbar-action-button span {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .navbar *::before,
+  .navbar *::after {
+    transition: none !important;
+  }
 }

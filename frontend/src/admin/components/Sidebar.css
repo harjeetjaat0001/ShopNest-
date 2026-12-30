@@ -1,31 +1,71 @@
 
 .admin-sidebar {
   width: 250px;
+  min-width: 250px;
   min-height: 100vh;
-  background: #171c2b;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: #0d111c;
   color: #fff;
   display: flex;
   flex-direction: column;
-  padding: 25px 15px;
+  padding: 22px 15px;
   flex-shrink: 0;
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+
+.admin-sidebar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 5px 10px 35px;
+}
+
+.admin-sidebar-logo-link {
+  text-decoration: none;
+  display: inline-flex;
+  flex-direction: column;
 }
 
 .admin-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.admin-sidebar-logo-icon {
+  color: #f97316;
+  font-size: 25px;
+}
+
+.admin-logo-text {
   font-size: 25px;
   font-weight: 800;
-  padding: 5px 15px 35px;
+  color: #fff;
+  letter-spacing: -0.7px;
 }
 
-.admin-sidebar-logo span {
-  color: #4f8cff;
+.admin-logo-text span {
+  color: #f97316;
 }
 
-.admin-sidebar-logo small {
-  display: block;
-  margin-top: 5px;
-  font-size: 11px;
+.admin-sidebar-logo-link small {
+  margin-top: 7px;
+  font-size: 10px;
+  font-weight: 600;
   letter-spacing: 2px;
   color: #929bad;
+}
+
+.admin-sidebar-close {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 23px;
+  cursor: pointer;
 }
 
 .admin-sidebar-nav {
@@ -43,19 +83,33 @@
   padding: 13px 15px;
   color: #aeb7c8;
   text-decoration: none;
-  border-radius: 7px;
-  font-size: 15px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
   background: transparent;
   border: none;
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-sidebar-nav a svg,
+.admin-sidebar-bottom a svg,
+.admin-sidebar-bottom button svg {
+  font-size: 19px;
+  flex-shrink: 0;
 }
 
 .admin-sidebar-nav a:hover,
 .admin-sidebar-bottom a:hover,
-.admin-sidebar-bottom button:hover,
+.admin-sidebar-bottom button:hover {
+  background: rgba(249, 115, 22, 0.12);
+  color: #f97316;
+}
+
 .admin-sidebar-nav a.active {
-  background: #2874f0;
+  background: #f97316;
   color: #fff;
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2);
 }
 
 .admin-sidebar-bottom {
@@ -63,15 +117,39 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  border-top: 1px solid #252b3a;
+  padding-top: 18px;
 }
 
 @media (max-width: 768px) {
   .admin-sidebar {
-    width: 100%;
-    min-height: auto;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 270px;
+    min-width: 270px;
+    height: 100vh;
+    min-height: 100vh;
+    transform: translateX(-100%);
+    visibility: hidden;
+    padding-top: 22px;
   }
 
-  .admin-sidebar-bottom {
-    margin-top: 20px;
+  .admin-sidebar.sidebar-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .admin-sidebar-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar {
+    transition: none;
   }
 }

@@ -13,6 +13,7 @@ import ProtectedRoute from "./components/common/ProtectedRoute";
 import AdminLayout from "./admin/AdminLayout";
 import AdminDashboard from "./admin/AdminDashboard";
 import AdminProducts from "./admin/pages/Products";
+import AdminOrders from "./admin/pages/Orders";
 import AddProduct from "./admin/pages/AddProduct";
 import EditProduct from "./admin/EditProduct";
 
@@ -25,6 +26,7 @@ import Register from "./pages/Register";
 import ForgotPassword from "./pages/ForgotPassword";
 import Checkout from "./pages/checkout/Checkout";
 import OrderSuccess from "./pages/order-success/OrderSuccess";
+import AdminUsers from "./admin/pages/Users";
 
 const AppContent = () => {
   const location = useLocation();
@@ -35,7 +37,6 @@ const AppContent = () => {
     <>
       {!isAdminRoute && <Navbar />}
 
-      {/* Toast Notifications */}
       <ToastContainer
         position="top-right"
         autoClose={2500}
@@ -69,8 +70,10 @@ const AppContent = () => {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="products" element={<AdminProducts />} />
+            <Route path="orders" element={<AdminOrders />} />
             <Route path="add-product" element={<AddProduct />} />
             <Route path="products/edit/:id" element={<EditProduct />} />
+            <Route path="users" element={<AdminUsers />} />
           </Route>
         </Route>
 

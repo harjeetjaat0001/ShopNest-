@@ -1,8 +1,10 @@
 
 import express from "express";
+
 import {
   getAdminStats,
   getRecentOrders,
+  getAllUsers,
 } from "../controllers/adminController.js";
 
 import authMiddleware from "../middleware/authMiddleware.js";
@@ -24,6 +26,14 @@ router.get(
   authMiddleware,
   adminMiddleware,
   getRecentOrders
+);
+
+// Get All Registered Customers
+router.get(
+  "/users",
+  authMiddleware,
+  adminMiddleware,
+  getAllUsers
 );
 
 export default router;

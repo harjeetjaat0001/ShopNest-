@@ -1,15 +1,15 @@
-
 import { Link } from "react-router-dom";
 import {
   FiFacebook,
   FiInstagram,
-  FiTwitter,
+  FiLinkedin,
   FiArrowUpRight,
   FiShoppingBag,
   FiMail,
   FiMapPin,
   FiPhone,
 } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 
 import "./Footer.css";
 
@@ -18,40 +18,60 @@ const Footer = () => {
     <footer className="footer">
       <div className="footer-container">
 
-        {/* Brand */}
+        {/* Brand Section */}
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
-            Shop<span>Nest</span>
-            <FiShoppingBag />
+            <span className="footer-logo-icon">
+              <FiShoppingBag />
+            </span>
+            <span>
+              Shop<span className="footer-logo-orange">Nest</span>
+            </span>
           </Link>
 
-          <p>
+          <p className="footer-description">
             Discover a better way to shop. Explore quality products,
             great styles and everyday essentials at ShopNest.
           </p>
 
           <div className="footer-social">
             <h3>Follow Us</h3>
-            <div className="footer-social-icons">
-              <a href="https://facebook.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook">
-                <FiFacebook />
-              </a>
 
-              <a href="https://instagram.com"
+            <div className="footer-social-icons">
+              <a
+                href="https://www.instagram.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram">
+                aria-label="Instagram"
+              >
                 <FiInstagram />
               </a>
 
-              <a href="https://twitter.com"
+              <a
+                href="https://www.facebook.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Twitter">
-                <FiTwitter />
+                aria-label="Facebook"
+              >
+                <FiFacebook />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <FiLinkedin />
+              </a>
+
+              <a
+                href="https://www.whatsapp.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+              >
+                <FaWhatsapp />
               </a>
             </div>
           </div>
@@ -80,26 +100,26 @@ const Footer = () => {
 
           <p>
             <FiMail />
-            support@shopnest.com
+            <span>support@shopnest.com</span>
           </p>
 
           <p>
             <FiPhone />
-            Customer Support
+            <span>Customer Support</span>
           </p>
 
           <p>
             <FiMapPin />
-            India
+            <span>India</span>
           </p>
         </div>
 
       </div>
 
-      {/* Bottom */}
+      {/* Bottom Section */}
       <div className="footer-bottom">
         <p>
-          © {new Date().getFullYear()} ShopNest.
+          © {new Date().getFullYear()} <strong>ShopNest</strong>.
           All rights reserved.
         </p>
 
