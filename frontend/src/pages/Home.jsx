@@ -1,6 +1,11 @@
+
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import api from "../services/api";
+import ProductCard from "../components/product/ProductCard";
+import ProductSkeleton from "../components/product/ProductSkeleton";
 import "./Home.css";
+import "../components/product/ProductSkeleton.css";
 
 const HERO_SLIDES = [
   {
@@ -31,20 +36,56 @@ const HERO_SLIDES = [
 
 const Home = () => {
   const [slideIndex, setSlideIndex] = useState(0);
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
   const touchStartX = useRef(null);
   const isSwipingRef = useRef(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
       if (isSwipingRef.current) return;
+
       setSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 2000);
 
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const fetchFeaturedProducts = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        const response = await api.get("/products");
+
+        const productData =
+          response.data.products || response.data;
+
+        setProducts(
+          Array.isArray(productData) ? productData.slice(0, 8) : []
+        );
+      } catch (err) {
+        console.error("Featured products fetch error:", err);
+
+        setError(
+          err.response?.data?.message ||
+            "Unable to load featured products."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchFeaturedProducts();
+  }, []);
+
   const handlePrev = () => {
-    setSlideIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+    setSlideIndex(
+      (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+    );
   };
 
   const handleNext = () => {
@@ -58,11 +99,14 @@ const Home = () => {
 
   const handleTouchEnd = (e) => {
     if (touchStartX.current === null) return;
+
     const diff = e.changedTouches[0].clientX - touchStartX.current;
+
     if (Math.abs(diff) > 50) {
       if (diff > 0) handlePrev();
       else handleNext();
     }
+
     touchStartX.current = null;
     isSwipingRef.current = false;
   };
@@ -79,6 +123,7 @@ const Home = () => {
         <div className="hero-slides-stack">
           {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === slideIndex;
+
             return (
               <img
                 key={slide.src}
@@ -172,6 +217,45 @@ const Home = () => {
             <h3>Kids</h3>
           </Link>
         </div>
+      </section>
+
+      <section className="featured-section">
+        <div className="featured-heading">
+          <div>
+            <span>HANDPICKED FOR YOU</span>
+            <h2>Featured Products</h2>
+            <p>Explore our latest collection</p>
+          </div>
+
+          <Link to="/products" className="featured-view-all">
+            View All
+          </Link>
+        </div>
+
+        {loading ? (
+          <div className="featured-grid">
+            {[1, 2, 3, 4].map((item) => (
+              <ProductSkeleton key={item} />
+            ))}
+          </div>
+        ) : error ? (
+          <div className="featured-message">
+            <p>{error}</p>
+          </div>
+        ) : products.length === 0 ? (
+          <div className="featured-message">
+            <p>No products available right now.</p>
+          </div>
+        ) : (
+          <div className="featured-grid">
+            {products.map((product) => (
+              <ProductCard
+                key={product._id}
+                product={product}
+              />
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="home-promo">
