@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import { ShopProvider } from "./context/ShopContext";
@@ -25,6 +24,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import Checkout from "./pages/checkout/Checkout";
 import OrderSuccess from "./pages/order-success/OrderSuccess";
 import AdminUsers from "./admin/pages/Users";
+import NotFound from "./pages/NotFound";
 
 const AppContent = () => {
   const location = useLocation();
@@ -67,15 +67,8 @@ const AppContent = () => {
           </Route>
         </Route>
 
-        {/* 404 Route */}
-        <Route
-          path="*"
-          element={
-            <h1 style={{ padding: "40px" }}>
-              404 - Page Not Found
-            </h1>
-          }
-        />
+        {/* 404 Not Found */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       {!isAdminRoute && <Footer />}
