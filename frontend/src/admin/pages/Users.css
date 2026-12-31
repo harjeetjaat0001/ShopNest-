@@ -532,19 +532,3 @@
     transition: none;
   }
 }
-/* Dark Theme Skeleton */
-[data-theme="dark"] .user-skeleton-block,
-[data-theme="dark"] .users-avatar-skeleton,
-[data-theme="dark"] .users-stat-icon-skeleton,
-[data-theme="dark"] .skeleton-pulse {
-  background: #2b3037;
-}
-
-[data-theme="dark"] .skeleton-pulse::after {
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.10),
-    transparent
-  );
-}

@@ -1,5 +1,5 @@
 
-.skeleton {
+.admin-skeleton {
   background: linear-gradient(
     90deg,
     #eeeeee 25%,
@@ -7,11 +7,11 @@
     #eeeeee 75%
   );
   background-size: 200% 100%;
-  animation: skeleton-loading 1.5s infinite;
+  animation: admin-skeleton-loading 1.5s infinite;
   border-radius: 6px;
 }
 
-@keyframes skeleton-loading {
+@keyframes admin-skeleton-loading {
   0% {
     background-position: 200% 0;
   }
@@ -21,39 +21,39 @@
   }
 }
 
-.skeleton-product-info {
+.admin-skeleton-product-info {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.skeleton-image {
+.admin-skeleton-image {
   width: 55px;
   height: 55px;
   flex-shrink: 0;
 }
 
-.skeleton-name {
+.admin-skeleton-name {
   width: 120px;
   height: 14px;
 }
 
-.skeleton-category {
+.admin-skeleton-category {
   width: 80px;
   height: 14px;
 }
 
-.skeleton-price {
+.admin-skeleton-price {
   width: 55px;
   height: 14px;
 }
 
-.skeleton-stock {
+.admin-skeleton-stock {
   width: 35px;
   height: 14px;
 }
 
-.skeleton-actions {
+.admin-skeleton-actions {
   width: 65px;
   height: 28px;
 }

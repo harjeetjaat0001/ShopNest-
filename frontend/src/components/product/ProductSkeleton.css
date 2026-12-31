@@ -73,3 +73,23 @@
   }
 }
 
+/* Product Skeleton - Dark Theme */
+
+[data-theme="dark"] .product-skeleton {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .product-skeleton .skeleton-image,
+[data-theme="dark"] .product-skeleton .skeleton-title,
+[data-theme="dark"] .product-skeleton .skeleton-price,
+[data-theme="dark"] .product-skeleton .skeleton-stock,
+[data-theme="dark"] .product-skeleton .skeleton-button {
+  background: linear-gradient(
+    90deg,
+    #292d33 25%,
+    #3a4048 50%,
+    #292d33 75%
+  );
+  background-size: 200% 100%;
+}

@@ -16,26 +16,26 @@ const ProductTableSkeleton = () => {
         {[1, 2, 3, 4, 5].map((item) => (
           <tr key={item}>
             <td>
-              <div className="skeleton-product-info">
-                <div className="skeleton skeleton-image"></div>
-                <div className="skeleton skeleton-name"></div>
+              <div className="admin-skeleton-product-info">
+                <div className="admin-skeleton admin-skeleton-image"></div>
+                <div className="admin-skeleton admin-skeleton-name"></div>
               </div>
             </td>
 
             <td>
-              <div className="skeleton skeleton-category"></div>
+              <div className="admin-skeleton admin-skeleton-category"></div>
             </td>
 
             <td>
-              <div className="skeleton skeleton-price"></div>
+              <div className="admin-skeleton admin-skeleton-price"></div>
             </td>
 
             <td>
-              <div className="skeleton skeleton-stock"></div>
+              <div className="admin-skeleton admin-skeleton-stock"></div>
             </td>
 
             <td>
-              <div className="skeleton skeleton-actions"></div>
+              <div className="admin-skeleton admin-skeleton-actions"></div>
             </td>
           </tr>
         ))}
