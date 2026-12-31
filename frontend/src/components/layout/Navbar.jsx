@@ -1,8 +1,9 @@
 
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import useTheme from "../../context/useTheme";
+
 import {
+  FiHeart,
   FiShoppingCart,
   FiUser,
   FiLogOut,
@@ -16,14 +17,14 @@ import {
   FiMoon,
 } from "react-icons/fi";
 
+import useTheme from "../../context/useTheme";
 import { useShop } from "../../context/useShop";
 import { useAuth } from "../../context/useAuth";
-
 
 import "./Navbar.css";
 
 const Navbar = () => {
-  const { cartCount } = useShop();
+  const { cartCount, wishlist } = useShop();
   const { user, isLoggedIn, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
@@ -74,25 +75,11 @@ const Navbar = () => {
 
         {/* DESKTOP NAVIGATION */}
         <nav className="navbar-links">
-          <NavLink to="/" end>
-            Home
-          </NavLink>
-
-          <NavLink to="/products">
-            Shop
-          </NavLink>
-
-          <NavLink to="/mens">
-            Men
-          </NavLink>
-
-          <NavLink to="/womens">
-            Women
-          </NavLink>
-
-          <NavLink to="/kids">
-            Kids
-          </NavLink>
+          <NavLink to="/" end>Home</NavLink>
+          <NavLink to="/products">Shop</NavLink>
+          <NavLink to="/mens">Men</NavLink>
+          <NavLink to="/womens">Women</NavLink>
+          <NavLink to="/kids">Kids</NavLink>
         </nav>
 
         {/* RIGHT ACTIONS */}
@@ -102,10 +89,7 @@ const Navbar = () => {
           <div className="desktop-account-actions">
             {isLoggedIn ? (
               <>
-                <Link
-                  to="/profile"
-                  className="navbar-user"
-                >
+                <Link to="/profile" className="navbar-user">
                   <span className="navbar-user-icon">
                     <FiUser />
                   </span>
@@ -121,6 +105,14 @@ const Navbar = () => {
                 >
                   <FiPackage />
                   <span>My Orders</span>
+                </Link>
+
+                <Link
+                  to="/wishlist"
+                  className="navbar-action-button"
+                >
+                  <FiHeart />
+                  <span>Wishlist ({wishlist.length})</span>
                 </Link>
 
                 {user?.role === "admin" && (
@@ -154,19 +146,6 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* MOBILE ACCOUNT */}
-          <div className="mobile-account-wrapper">
-            <Link
-              to={isLoggedIn ? "/profile" : "/login"}
-              className="mobile-account-button"
-              aria-label={isLoggedIn ? "My Profile" : "Login"}
-              title={isLoggedIn ? "My Profile" : "Login"}
-              onClick={closeMenu}
-            >
-              <FiUser />
-            </Link>
-          </div>
-
           {/* THEME TOGGLE */}
           <button
             type="button"
@@ -177,14 +156,26 @@ const Navbar = () => {
                 ? "Enable dark theme"
                 : "Enable light theme"
             }
-            title={
-              theme === "light"
-                ? "Dark mode"
-                : "Light mode"
-            }
+            title={theme === "light" ? "Dark mode" : "Light mode"}
           >
             {theme === "light" ? <FiMoon /> : <FiSun />}
           </button>
+
+          {/* NAVBAR WISHLIST */}
+          <Link
+            to="/wishlist"
+            className="navbar-wishlist-button"
+            title="Wishlist"
+            aria-label="Open Wishlist"
+          >
+            <FiHeart />
+
+            {isLoggedIn && wishlist.length > 0 && (
+              <span className="wishlist-count">
+                {wishlist.length > 99 ? "99+" : wishlist.length}
+              </span>
+            )}
+          </Link>
 
           {/* CART */}
           <Link
@@ -199,6 +190,7 @@ const Navbar = () => {
               {cartCount > 99 ? "99+" : cartCount}
             </span>
           </Link>
+
         </div>
       </div>
 
@@ -409,7 +401,6 @@ const Navbar = () => {
         {/* DRAWER FOOTER */}
         <div className="mobile-drawer-footer">
           <FiShoppingBag />
-
           <span>ShopNest</span>
 
           <span className="mobile-footer-tagline">
