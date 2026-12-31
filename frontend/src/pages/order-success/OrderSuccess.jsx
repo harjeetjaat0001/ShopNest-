@@ -61,7 +61,8 @@ const OrderSuccess = () => {
         </p>
 
         <Link to="/products" className="continue-shopping-btn">
-          Continue Shopping
+          <span>Continue Shopping</span>
+          <span aria-hidden="true">→</span>
         </Link>
       </div>
     </main>

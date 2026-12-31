@@ -1,22 +1,32 @@
 
+/* =====================================
+   SHOPNEST - ORDER SUCCESS PAGE
+===================================== */
+
 .order-success-page {
   min-height: 75vh;
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 40px 20px;
-  background: #f8f8f8;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: background 0.25s ease, color 0.25s ease;
 }
 
 .order-success-card {
   width: 100%;
   max-width: 620px;
   padding: 40px;
-  background: #fff;
-  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
   text-align: center;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 5px 25px var(--shadow-color);
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
+
+/* Success Icon */
 
 .success-icon {
   width: 70px;
@@ -32,23 +42,28 @@
   font-weight: 700;
 }
 
+/* Heading and Message */
+
 .order-success-card h1 {
   font-size: 27px;
-  color: #222;
-  margin-bottom: 12px;
+  color: var(--text-primary);
+  margin: 0 0 12px;
 }
 
 .success-message {
-  color: #777;
+  color: var(--text-secondary);
   font-size: 15px;
   line-height: 1.6;
 }
 
+/* Order Details */
+
 .order-details {
   margin-top: 30px;
   padding: 20px;
-  border: 1px solid #eee;
-  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-secondary);
   text-align: left;
 }
 
@@ -58,16 +73,16 @@
   align-items: flex-start;
   gap: 15px;
   padding: 13px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--border-color);
   font-size: 14px;
 }
 
 .order-detail-row span {
-  color: #777;
+  color: var(--text-secondary);
 }
 
 .order-detail-row strong {
-  color: #222;
+  color: var(--text-primary);
   text-align: right;
   overflow-wrap: anywhere;
 }
@@ -84,27 +99,124 @@
 
 .delivery-message {
   margin: 22px 0;
-  color: #666;
+  color: var(--text-secondary);
   font-size: 14px;
 }
 
+
+/* Continue Shopping Button */
+
 .continue-shopping-btn {
-  display: inline-block;
-  padding: 14px 28px;
-  background: #111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 190px;
+  padding: 13px 24px;
+  margin-top: 5px;
+  border: 1px solid var(--accent-color);
+  border-radius: 9px;
+  background: var(--accent-color);
   color: #fff;
   text-decoration: none;
-  border-radius: 6px;
   font-size: 14px;
-  font-weight: 600;
-  transition: 0.3s;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  box-shadow: 0 4px 12px rgba(255, 101, 0, 0.16);
+  transition: all 0.25s ease;
 }
 
 .continue-shopping-btn:hover {
-  background: #444;
+  background: #e65c00;
+  border-color: #e65c00;
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 101, 0, 0.23);
+  transform: translateY(-2px);
 }
 
+.continue-shopping-btn:active {
+  transform: translateY(0);
+}
+
+[data-theme="dark"] .continue-shopping-btn {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #fff;
+}
+
+[data-theme="dark"] .continue-shopping-btn:hover {
+  background: #e65c00;
+  border-color: #e65c00;
+}
+
+/* Mobile */
+
 @media (max-width: 600px) {
+  .continue-shopping-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* =====================================
+   DARK THEME
+===================================== */
+
+[data-theme="dark"] .order-success-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .order-success-card {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .order-success-card h1 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .success-message,
+[data-theme="dark"] .delivery-message {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .order-details {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .order-detail-row {
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .order-detail-row span {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .order-detail-row strong {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .order-detail-row .status-placed {
+  color: #71d99a !important;
+}
+
+[data-theme="dark"] .success-icon {
+  background: #193c29;
+  color: #71d99a;
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 600px) {
+  .order-success-page {
+    padding: 30px 15px;
+  }
+
   .order-success-card {
     padding: 25px 18px;
   }
@@ -113,11 +225,21 @@
     font-size: 22px;
   }
 
+  .success-message {
+    font-size: 13px;
+  }
+
   .order-detail-row {
     font-size: 12px;
+    gap: 10px;
   }
 
   .total-row {
     font-size: 16px;
+  }
+
+  .continue-shopping-btn {
+    width: 100%;
+    box-sizing: border-box;
   }
 }

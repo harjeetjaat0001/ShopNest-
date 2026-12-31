@@ -431,3 +431,182 @@
     font-size: 13px;
   }
 }
+
+
+/* =====================================
+   SHOPNEST - CHECKOUT DARK THEME
+===================================== */
+
+[data-theme="dark"] .checkout-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .checkout-page h1,
+[data-theme="dark"] .checkout-page h2,
+[data-theme="dark"] .checkout-page h3,
+[data-theme="dark"] .checkout-page strong {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .checkout-page .checkout-subtitle,
+[data-theme="dark"] .checkout-page .address-heading p,
+[data-theme="dark"] .checkout-page .saved-address-card p,
+[data-theme="dark"] .checkout-page .checkout-summary-item span,
+[data-theme="dark"] .checkout-page .checkout-summary > p {
+  color: var(--text-secondary);
+}
+
+/* Delivery Address Main Section */
+
+[data-theme="dark"] .checkout-page .saved-addresses {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+/* Address Cards */
+
+[data-theme="dark"] .checkout-page .saved-address-card {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .checkout-page .saved-address-card.selected {
+  background: #302319;
+  border: 2px solid var(--accent-color);
+}
+
+[data-theme="dark"] .checkout-page .address-card-top input {
+  accent-color: var(--accent-color);
+}
+
+[data-theme="dark"] .checkout-page .selected-label {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+/* Address Buttons */
+
+[data-theme="dark"] .checkout-page .add-address-button {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+[data-theme="dark"] .checkout-page .add-address-button:hover {
+  background: #e65c00;
+}
+
+[data-theme="dark"] .checkout-page .address-actions button {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .checkout-page .address-actions button:hover {
+  background: #383838;
+}
+
+[data-theme="dark"] .checkout-page .address-actions .delete-address-button {
+  color: #ff8585;
+  border-color: #703737;
+}
+
+[data-theme="dark"] .checkout-page .address-actions .delete-address-button:hover {
+  background: #442222;
+}
+
+[data-theme="dark"] .checkout-page .no-address {
+  color: var(--text-secondary);
+}
+
+/* Address Form */
+
+[data-theme="dark"] .checkout-page .checkout-form {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .checkout-page .checkout-form input,
+[data-theme="dark"] .checkout-page .checkout-form textarea,
+[data-theme="dark"] .checkout-page .checkout-form select {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .checkout-page .checkout-form input::placeholder,
+[data-theme="dark"] .checkout-page .checkout-form textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .checkout-page .checkout-form input:focus,
+[data-theme="dark"] .checkout-page .checkout-form textarea:focus,
+[data-theme="dark"] .checkout-page .checkout-form select:focus {
+  border-color: var(--accent-color);
+}
+
+/* Form Buttons */
+
+[data-theme="dark"] .checkout-page .checkout-submit-button {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+[data-theme="dark"] .checkout-page .checkout-submit-button:hover:not(:disabled) {
+  background: #e65c00;
+}
+
+[data-theme="dark"] .checkout-page .cancel-address-button {
+  background: #383838;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .checkout-page .cancel-address-button:hover {
+  background: #494949;
+}
+
+/* Order Summary */
+
+[data-theme="dark"] .checkout-page .checkout-summary {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .checkout-page .checkout-summary-item {
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .checkout-page .checkout-total {
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+/* Success and Error */
+
+[data-theme="dark"] .checkout-page .checkout-success {
+  background: #153522;
+  border-color: #285d3c;
+  color: #8ee0a8;
+}
+
+[data-theme="dark"] .checkout-page .checkout-error {
+  background: #3b2020;
+  border-color: #703737;
+  color: #ffaaaa;
+}
+
+/* Empty Cart */
+
+[data-theme="dark"] .checkout-page.checkout-empty {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .checkout-page.checkout-empty button {
+  background: var(--accent-color);
+  color: #fff;
+}

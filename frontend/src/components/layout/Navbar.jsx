@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-
+import useTheme from "../../context/useTheme";
 import {
   FiShoppingCart,
   FiUser,
@@ -12,16 +12,20 @@ import {
   FiShield,
   FiPackage,
   FiHome,
+  FiSun,
+  FiMoon,
 } from "react-icons/fi";
 
 import { useShop } from "../../context/useShop";
 import { useAuth } from "../../context/useAuth";
+
 
 import "./Navbar.css";
 
 const Navbar = () => {
   const { cartCount } = useShop();
   const { user, isLoggedIn, logout } = useAuth();
+  const { theme, toggleTheme } = useTheme();
 
   const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -161,19 +165,26 @@ const Navbar = () => {
             >
               <FiUser />
             </Link>
-
-            {isLoggedIn && (
-              <button
-                type="button"
-                className="mobile-logout-button-icon"
-                onClick={handleLogout}
-                aria-label="Logout"
-                title="Logout"
-              >
-                <FiLogOut />
-              </button>
-            )}
           </div>
+
+          {/* THEME TOGGLE */}
+          <button
+            type="button"
+            className="theme-toggle-button"
+            onClick={toggleTheme}
+            aria-label={
+              theme === "light"
+                ? "Enable dark theme"
+                : "Enable light theme"
+            }
+            title={
+              theme === "light"
+                ? "Dark mode"
+                : "Light mode"
+            }
+          >
+            {theme === "light" ? <FiMoon /> : <FiSun />}
+          </button>
 
           {/* CART */}
           <Link
@@ -210,6 +221,7 @@ const Navbar = () => {
         }`}
         aria-hidden={!menuOpen}
       >
+
         {/* DRAWER HEADER */}
         <div className="mobile-drawer-header">
           <div>

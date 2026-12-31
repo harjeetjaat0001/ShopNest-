@@ -1,7 +1,13 @@
+
+/* =====================================
+   SHOPNEST - PROFILE PAGE
+===================================== */
+
 .profile-page {
   min-height: 75vh;
   padding: 45px 20px 80px;
   background: #f7f8fa;
+  color: #202124;
 }
 
 .profile-container {
@@ -628,7 +634,9 @@
   text-decoration: none;
 }
 
-/* Responsive */
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 768px) {
   .profile-page {
@@ -712,4 +720,216 @@
   .profile-user-overview {
     padding: 15px;
   }
+}
+
+/* =====================================
+   DARK THEME
+===================================== */
+
+[data-theme="dark"] .profile-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .profile-heading h1,
+[data-theme="dark"] .profile-hero-info h2,
+[data-theme="dark"] .profile-card-heading h2,
+[data-theme="dark"] .profile-detail-item p,
+[data-theme="dark"] .profile-address-card h3,
+[data-theme="dark"] .profile-form-heading h3,
+[data-theme="dark"] .profile-empty-address h3,
+[data-theme="dark"] .profile-error h2 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .profile-heading p,
+[data-theme="dark"] .profile-card-heading p,
+[data-theme="dark"] .profile-detail-item label,
+[data-theme="dark"] .profile-welcome,
+[data-theme="dark"] .profile-hero-info p,
+[data-theme="dark"] .profile-address-location p,
+[data-theme="dark"] .profile-address-contact,
+[data-theme="dark"] .profile-empty-address p,
+[data-theme="dark"] .profile-loading p,
+[data-theme="dark"] .profile-error p {
+  color: var(--text-secondary);
+}
+
+/* Hero */
+
+[data-theme="dark"] .profile-hero {
+  background: linear-gradient(115deg, #222 0%, #29221e 100%);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .profile-avatar {
+  border-color: #333;
+  background: var(--accent-color);
+}
+
+[data-theme="dark"] .profile-member-badge {
+  background: #38291e;
+  border-color: #65432c;
+  color: #ffad70;
+}
+
+/* Main Cards */
+
+[data-theme="dark"] .profile-card {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+/* Details */
+
+[data-theme="dark"] .profile-detail-item {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .profile-detail-item:hover {
+  background: #29221e;
+  border-color: var(--accent-color);
+}
+
+[data-theme="dark"] .profile-section-icon,
+[data-theme="dark"] .profile-detail-icon,
+[data-theme="dark"] .profile-address-icon {
+  background: #38291e;
+  color: var(--accent-color);
+}
+
+[data-theme="dark"] .profile-verified {
+  color: #71d99a !important;
+}
+
+[data-theme="dark"] .profile-unverified {
+  color: #ffad70 !important;
+}
+
+/* Address Cards */
+
+[data-theme="dark"] .profile-address-card {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .profile-address-card:hover {
+  border-color: var(--accent-color);
+}
+
+[data-theme="dark"] .profile-address-actions button {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .profile-address-actions button:first-child:hover {
+  background: #38291e;
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+[data-theme="dark"] .profile-address-actions button:last-child:hover {
+  background: #442222;
+  color: #ff8585;
+  border-color: #703737;
+}
+
+[data-theme="dark"] .profile-address-contact {
+  border-color: var(--border-color);
+}
+
+/* Address Form */
+
+[data-theme="dark"] .profile-address-form-wrapper {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .profile-form-group label {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .profile-form-group input {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .profile-form-group input::placeholder {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .profile-form-group input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(255, 101, 0, 0.12);
+}
+
+[data-theme="dark"] .profile-close-button {
+  background: #333;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .profile-close-button:hover {
+  background: #493020;
+  color: var(--accent-color);
+}
+
+[data-theme="dark"] .profile-cancel-button {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .profile-cancel-button:hover {
+  background: #383838;
+}
+
+/* Buttons */
+
+[data-theme="dark"] .profile-save-button,
+[data-theme="dark"] .profile-primary-button,
+[data-theme="dark"] .profile-add-button {
+  background: var(--accent-color);
+  color: #fff;
+  border-color: var(--accent-color);
+}
+
+[data-theme="dark"] .profile-save-button:hover,
+[data-theme="dark"] .profile-primary-button:hover,
+[data-theme="dark"] .profile-add-button:hover {
+  background: #e65c00;
+  border-color: #e65c00;
+}
+
+/* Empty Address */
+
+[data-theme="dark"] .profile-empty-address {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .profile-empty-icon {
+  background: #38291e;
+  color: var(--accent-color);
+}
+
+/* Loading and Error */
+
+[data-theme="dark"] .profile-spinner {
+  border-color: #493020;
+  border-top-color: var(--accent-color);
+}
+
+[data-theme="dark"] .profile-error > svg {
+  color: var(--accent-color);
+}
+
+/* Mobile Overview */
+
+[data-theme="dark"] .profile-user-overview {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
 }

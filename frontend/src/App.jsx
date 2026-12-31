@@ -1,7 +1,9 @@
+
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import { ShopProvider } from "./context/ShopContext";
 import { AuthProvider } from "./context/AuthContext";
+
 
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
@@ -28,11 +30,11 @@ import OrderSuccess from "./pages/order-success/OrderSuccess";
 import MyOrders from "./pages/MyOrders";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
+import ThemeProvider from "./context/ThemeProvider";
 
 
 const AppContent = () => {
   const location = useLocation();
-
   const isAdminRoute = location.pathname.startsWith("/admin");
 
   return (
@@ -40,7 +42,6 @@ const AppContent = () => {
       {!isAdminRoute && <Navbar />}
 
       <Routes>
-        {/* Public Routes */}
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
         <Route path="/product/:productId" element={<ProductDetails />} />
@@ -48,25 +49,20 @@ const AppContent = () => {
         <Route path="/womens" element={<Products />} />
         <Route path="/kids" element={<Products />} />
 
-        {/* Authentication Routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
 
-        {/* Order Success */}
         <Route path="/order-success" element={<OrderSuccess />} />
 
-        {/* Protected User Routes */}
         <Route element={<ProtectedRoute allowedRoles={["user", "admin"]} />}>
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/my-orders" element={<MyOrders />} />
           <Route path="/profile" element={<Profile />} />
-          
         </Route>
 
-        {/* Admin Routes */}
         <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
@@ -78,7 +74,6 @@ const AppContent = () => {
           </Route>
         </Route>
 
-        {/* 404 */}
         <Route path="*" element={<NotFound />} />
       </Routes>
 
@@ -86,17 +81,20 @@ const AppContent = () => {
     </>
   );
 };
-
 const App = () => {
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <ShopProvider>
-          <AppContent />
-        </ShopProvider>
-      </AuthProvider>
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
+        <AuthProvider>
+          <ShopProvider>
+            <AppContent />
+          </ShopProvider>
+        </AuthProvider>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 };
 
 export default App;
+
+

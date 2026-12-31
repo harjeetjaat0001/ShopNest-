@@ -376,3 +376,49 @@
     transition: none;
   }
 }
+
+/* =========================================
+   SHOPNEST DARK THEME - HOME PAGE
+========================================= */
+
+[data-theme="dark"] .categories-section,
+[data-theme="dark"] .featured-section {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .categories-section h2,
+[data-theme="dark"] .featured-heading h2 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .categories-section > p,
+[data-theme="dark"] .featured-heading p {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .featured-message {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .home-promo {
+  background: #29211d;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .home-promo h2 {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .home-promo a {
+  background: var(--accent-color);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .featured-heading span,
+[data-theme="dark"] .featured-view-all,
+[data-theme="dark"] .home-promo p {
+  color: var(--accent-color);
+}
