@@ -24,7 +24,7 @@ import { useAuth } from "../../context/useAuth";
 import "./Navbar.css";
 
 const Navbar = () => {
-  const { cartCount, wishlist } = useShop();
+ const { cartCount, wishlist = [] } = useShop();
   const { user, isLoggedIn, logout } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
