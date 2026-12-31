@@ -53,6 +53,18 @@ const userSchema = new mongoose.Schema(
       select: false,
     },
 
+    verificationOtpHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
+
+    verificationOtpExpiresAt: {
+      type: Date,
+      default: null,
+      select: false,
+    },
+
     addresses: [
       {
         street: String,

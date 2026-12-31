@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
@@ -17,6 +16,7 @@ const Login = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -33,7 +33,10 @@ const Login = () => {
     try {
       setLoading(true);
 
-      const response = await api.post("/auth/login", formData);
+      const response = await api.post("/auth/login", {
+        email: formData.email.trim().toLowerCase(),
+        password: formData.password,
+      });
 
       const { token, user } = response.data;
 
@@ -58,11 +61,28 @@ const Login = () => {
         navigate("/");
       }
     } catch (err) {
+      const errorData = err.response?.data;
+
+      if (
+        errorData?.code === "EMAIL_NOT_VERIFIED" &&
+        errorData?.email
+      ) {
+        showNotification({
+          type: "info",
+          message: "Please verify your email before logging in.",
+        });
+
+        navigate(
+          `/verify-email?email=${encodeURIComponent(errorData.email)}`
+        );
+
+        return;
+      }
+
       showNotification({
         type: "error",
         message:
-          err.response?.data?.message ||
-          "Login failed. Please try again.",
+          errorData?.message || "Login failed. Please try again.",
       });
     } finally {
       setLoading(false);
@@ -89,6 +109,7 @@ const Login = () => {
               placeholder="Enter your email"
               value={formData.email}
               onChange={handleChange}
+              autoComplete="email"
               required
             />
           </div>
@@ -96,15 +117,27 @@ const Login = () => {
           <div className="login-form-group">
             <label htmlFor="password">Password</label>
 
-            <input
-              id="password"
-              type="password"
-              name="password"
-              placeholder="Enter your password"
-              value={formData.password}
-              onChange={handleChange}
-              required
-            />
+            <div className="login-password-wrapper">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="Enter your password"
+                value={formData.password}
+                onChange={handleChange}
+                autoComplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                className="login-password-toggle"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
           </div>
 
           <div className="forgot-password-link">

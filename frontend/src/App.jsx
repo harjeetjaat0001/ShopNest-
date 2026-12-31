@@ -20,6 +20,7 @@ import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import VerifyEmail from "./pages/VerifyEmail";
 import ForgotPassword from "./pages/ForgotPassword";
 import Checkout from "./pages/checkout/Checkout";
 import OrderSuccess from "./pages/order-success/OrderSuccess";
@@ -44,9 +45,12 @@ const AppContent = () => {
         <Route path="/womens" element={<Products />} />
         <Route path="/kids" element={<Products />} />
 
+        {/* Authentication Routes */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+
         <Route path="/order-success" element={<OrderSuccess />} />
 
         {/* User Routes */}

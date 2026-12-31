@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useShop } from "../context/useShop";
@@ -16,6 +15,7 @@ const Register = () => {
   });
 
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -32,22 +32,40 @@ const Register = () => {
     try {
       setLoading(true);
 
-      await api.post("/auth/register", formData);
+      const response = await api.post("/auth/register", {
+        name: formData.name.trim(),
+        email: formData.email.trim().toLowerCase(),
+        password: formData.password,
+      });
+
+      const email = response.data.email || formData.email;
 
       showNotification({
         type: "success",
-        message: "Account created successfully!",
+        message: "OTP sent to your email. Please verify your account.",
       });
 
-      setTimeout(() => {
-        navigate("/login");
-      }, 1000);
+      navigate(`/verify-email?email=${encodeURIComponent(email)}`);
     } catch (err) {
+      const errorData = err.response?.data;
+
+      if (errorData?.code === "EMAIL_NOT_VERIFIED" && errorData.email) {
+        showNotification({
+          type: "info",
+          message: "Your email is not verified. Please verify it.",
+        });
+
+        navigate(
+          `/verify-email?email=${encodeURIComponent(errorData.email)}`
+        );
+
+        return;
+      }
+
       showNotification({
         type: "error",
         message:
-          err.response?.data?.message ||
-          "Registration failed. Try again.",
+          errorData?.message || "Registration failed. Please try again.",
       });
     } finally {
       setLoading(false);
@@ -71,9 +89,11 @@ const Register = () => {
               id="name"
               type="text"
               name="name"
-              placeholder="Enter your name"
+              placeholder="Enter your full name"
               value={formData.name}
               onChange={handleChange}
+              autoComplete="name"
+              maxLength={50}
               required
             />
           </div>
@@ -85,9 +105,10 @@ const Register = () => {
               id="register-email"
               type="email"
               name="email"
-              placeholder="Enter your email"
+              placeholder="Enter your email address"
               value={formData.email}
               onChange={handleChange}
+              autoComplete="email"
               required
             />
           </div>
@@ -95,19 +116,39 @@ const Register = () => {
           <div className="register-form-group">
             <label htmlFor="register-password">Password</label>
 
-            <input
-              id="register-password"
-              type="password"
-              name="password"
-              placeholder="Create a password"
-              value={formData.password}
-              onChange={handleChange}
-              minLength={6}
-              required
-            />
+            <div className="register-password-wrapper">
+              <input
+                id="register-password"
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="Create a strong password"
+                value={formData.password}
+                onChange={handleChange}
+                autoComplete="new-password"
+                minLength={8}
+                required
+              />
+
+              <button
+                type="button"
+                className="register-password-toggle"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+
+            <small className="register-password-hint">
+              Use at least 8 characters with uppercase, lowercase and a number.
+            </small>
           </div>
 
-          <button type="submit" disabled={loading}>
+          <button
+            type="submit"
+            className="register-submit-btn"
+            disabled={loading}
+          >
             {loading ? "Creating Account..." : "Create Account"}
           </button>
         </form>
