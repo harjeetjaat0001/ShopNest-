@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 
@@ -100,7 +101,6 @@ const Navbar = () => {
                 <Link
                   to="/profile"
                   className="navbar-user"
-                  title="My Account"
                 >
                   <span className="navbar-user-icon">
                     <FiUser />
@@ -202,7 +202,7 @@ const Navbar = () => {
         tabIndex={menuOpen ? 0 : -1}
       />
 
-      {/* MOBILE DISCOVER DRAWER */}
+      {/* MOBILE DRAWER */}
       <nav
         id="mobile-navigation"
         className={`mobile-navbar-links ${
@@ -233,10 +233,78 @@ const Navbar = () => {
           </button>
         </div>
 
-        {/* DRAWER CONTENT */}
         <div className="mobile-drawer-content">
 
-          {/* DISCOVER SECTION */}
+          {/* MY ACCOUNT */}
+          <section className="mobile-account-section">
+            <div className="mobile-section-heading">
+              <span className="mobile-section-label">
+                MY ACCOUNT
+              </span>
+
+              <span className="mobile-section-caption">
+                Manage your account
+              </span>
+            </div>
+
+            <div className="mobile-account-grid">
+              {isLoggedIn ? (
+                <>
+                  <NavLink
+                    to="/profile"
+                    className="mobile-account-card"
+                    onClick={closeMenu}
+                    tabIndex={menuOpen ? 0 : -1}
+                  >
+                    <span className="mobile-account-card-icon">
+                      <FiUser />
+                    </span>
+                    <span>Profile</span>
+                  </NavLink>
+
+                  <NavLink
+                    to="/my-orders"
+                    className="mobile-account-card"
+                    onClick={closeMenu}
+                    tabIndex={menuOpen ? 0 : -1}
+                  >
+                    <span className="mobile-account-card-icon">
+                      <FiPackage />
+                    </span>
+                    <span>My Orders</span>
+                  </NavLink>
+
+                  {user?.role === "admin" && (
+                    <NavLink
+                      to="/admin"
+                      className="mobile-account-card"
+                      onClick={closeMenu}
+                      tabIndex={menuOpen ? 0 : -1}
+                    >
+                      <span className="mobile-account-card-icon">
+                        <FiShield />
+                      </span>
+                      <span>Admin</span>
+                    </NavLink>
+                  )}
+                </>
+              ) : (
+                <NavLink
+                  to="/login"
+                  className="mobile-account-card"
+                  onClick={closeMenu}
+                  tabIndex={menuOpen ? 0 : -1}
+                >
+                  <span className="mobile-account-card-icon">
+                    <FiUser />
+                  </span>
+                  <span>Login</span>
+                </NavLink>
+              )}
+            </div>
+          </section>
+
+          {/* DISCOVER */}
           <section className="mobile-discover-section">
             <div className="mobile-section-heading">
               <span className="mobile-section-label">
@@ -244,19 +312,22 @@ const Navbar = () => {
               </span>
 
               <span className="mobile-section-caption">
-                Explore collections
+                Explore our collections
               </span>
             </div>
 
-            <div className="mobile-discover-grid">
+            <div className="mobile-navigation-list">
               <NavLink
                 to="/"
                 end
                 onClick={closeMenu}
                 tabIndex={menuOpen ? 0 : -1}
               >
-                <FiHome />
-                <span>Home</span>
+                <span className="mobile-nav-icon">
+                  <FiHome />
+                </span>
+                <span className="mobile-nav-text">Home</span>
+                <FiChevron />
               </NavLink>
 
               <NavLink
@@ -264,8 +335,11 @@ const Navbar = () => {
                 onClick={closeMenu}
                 tabIndex={menuOpen ? 0 : -1}
               >
-                <FiPackage />
-                <span>Shop All</span>
+                <span className="mobile-nav-icon">
+                  <FiShoppingBag />
+                </span>
+                <span className="mobile-nav-text">Shop All</span>
+                <FiChevron />
               </NavLink>
 
               <NavLink
@@ -273,8 +347,11 @@ const Navbar = () => {
                 onClick={closeMenu}
                 tabIndex={menuOpen ? 0 : -1}
               >
-                <FiUser />
-                <span>Men</span>
+                <span className="mobile-nav-icon">
+                  <FiUser />
+                </span>
+                <span className="mobile-nav-text">Men</span>
+                <FiChevron />
               </NavLink>
 
               <NavLink
@@ -282,8 +359,11 @@ const Navbar = () => {
                 onClick={closeMenu}
                 tabIndex={menuOpen ? 0 : -1}
               >
-                <FiUser />
-                <span>Women</span>
+                <span className="mobile-nav-icon">
+                  <FiUser />
+                </span>
+                <span className="mobile-nav-text">Women</span>
+                <FiChevron />
               </NavLink>
 
               <NavLink
@@ -291,76 +371,27 @@ const Navbar = () => {
                 onClick={closeMenu}
                 tabIndex={menuOpen ? 0 : -1}
               >
-                <FiShoppingBag />
-                <span>Kids</span>
+                <span className="mobile-nav-icon">
+                  <FiShoppingBag />
+                </span>
+                <span className="mobile-nav-text">Kids</span>
+                <FiChevron />
               </NavLink>
             </div>
           </section>
 
-          {/* ACCOUNT SECTION */}
-          {isLoggedIn && (
-            <section className="mobile-discover-section">
-              <div className="mobile-section-heading">
-                <span className="mobile-section-label">
-                  MY ACCOUNT
-                </span>
-
-                <span className="mobile-section-caption">
-                  Manage your account
-                </span>
-              </div>
-
-              <div className="mobile-discover-grid">
-                <NavLink
-                  to="/my-orders"
-                  onClick={closeMenu}
-                  tabIndex={menuOpen ? 0 : -1}
-                >
-                  <FiPackage />
-                  <span>My Orders</span>
-                </NavLink>
-
-                <NavLink
-                  to="/profile"
-                  onClick={closeMenu}
-                  tabIndex={menuOpen ? 0 : -1}
-                >
-                  <FiUser />
-                  <span>My Profile</span>
-                </NavLink>
-
-                {user?.role === "admin" && (
-                  <NavLink
-                    to="/admin"
-                    onClick={closeMenu}
-                    tabIndex={menuOpen ? 0 : -1}
-                    className="mobile-admin-link"
-                  >
-                    <FiShield />
-                    <span>Admin Panel</span>
-                  </NavLink>
-                )}
-              </div>
-            </section>
-          )}
-
           {/* LOGOUT */}
           {isLoggedIn && (
-            <section className="mobile-discover-section">
-              <div className="mobile-discover-grid">
-                <button
-                  type="button"
-                  className="mobile-logout-link"
-                  onClick={handleLogout}
-                  tabIndex={menuOpen ? 0 : -1}
-                >
-                  <FiLogOut />
-                  <span>Logout</span>
-                </button>
-              </div>
-            </section>
+            <button
+              type="button"
+              className="mobile-logout-link"
+              onClick={handleLogout}
+              tabIndex={menuOpen ? 0 : -1}
+            >
+              <FiLogOut />
+              <span>Logout</span>
+            </button>
           )}
-
         </div>
 
         {/* DRAWER FOOTER */}
@@ -377,5 +408,22 @@ const Navbar = () => {
     </header>
   );
 };
+
+// Small reusable chevron icon
+const FiChevron = () => (
+  <svg
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m9 18 6-6-6-6" />
+  </svg>
+);
 
 export default Navbar;

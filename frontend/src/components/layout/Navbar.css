@@ -1,7 +1,7 @@
 
-/* ================================
-   NAVBAR
-================================ */
+/* =================================
+   MAIN NAVBAR
+================================= */
 
 .navbar {
   position: sticky;
@@ -31,9 +31,9 @@
   flex-shrink: 0;
 }
 
-/* ================================
+/* =================================
    LOGO
-================================ */
+================================= */
 
 .navbar-logo {
   display: inline-flex;
@@ -70,9 +70,9 @@
   color: #ff6500;
 }
 
-/* ================================
-   DESKTOP NAV LINKS
-================================ */
+/* =================================
+   DESKTOP NAVIGATION
+================================= */
 
 .navbar-links {
   display: flex;
@@ -107,9 +107,9 @@
   border-radius: 5px;
 }
 
-/* ================================
+/* =================================
    NAVBAR ACTIONS
-================================ */
+================================= */
 
 .navbar-actions {
   display: flex;
@@ -186,9 +186,9 @@
   color: #e53935;
 }
 
-/* ================================
-   MOBILE ACCOUNT
-================================ */
+/* =================================
+   MOBILE ACCOUNT ICON
+================================= */
 
 .mobile-account-wrapper {
   display: none;
@@ -226,9 +226,9 @@
   background: #fff1e9;
 }
 
-/* ================================
-   CART BUTTON
-================================ */
+/* =================================
+   CART
+================================= */
 
 .cart-button {
   position: relative;
@@ -273,9 +273,9 @@
   font-weight: 700;
 }
 
-/* ================================
+/* =================================
    MENU TOGGLE
-================================ */
+================================= */
 
 .navbar-menu-toggle {
   display: none;
@@ -302,25 +302,18 @@
   background: #fff1e9;
 }
 
-/* ================================
-   MOBILE OVERLAY
-================================ */
-
-.mobile-menu-overlay {
-  display: none;
-}
-
-/* ================================
+/* =================================
    MOBILE DRAWER DEFAULT
-================================ */
+================================= */
 
+.mobile-menu-overlay,
 .mobile-navbar-links {
   display: none;
 }
 
-/* ================================
+/* =================================
    TABLET
-================================ */
+================================= */
 
 @media (max-width: 1050px) {
   .navbar-top {
@@ -345,9 +338,9 @@
   }
 }
 
-/* ================================
+/* =================================
    MOBILE NAVBAR
-================================ */
+================================= */
 
 @media (max-width: 700px) {
   .navbar {
@@ -427,7 +420,7 @@
     display: block;
     width: 100%;
     padding: 0;
-    background: rgba(15, 15, 15, 0.48);
+    background: rgba(15, 15, 15, 0.42);
     border: none;
     opacity: 0;
     visibility: hidden;
@@ -450,11 +443,11 @@
     top: 66px;
     left: 0;
     z-index: 999;
-    width: min(350px, 88vw);
+    width: min(370px, 88vw);
     height: calc(100dvh - 66px);
     display: flex;
     flex-direction: column;
-    overflow-y: auto;
+    overflow: hidden;
     background: #ffffff;
     border-right: 1px solid #eeeeee;
     box-shadow: 12px 0 35px rgba(0, 0, 0, 0.1);
@@ -475,16 +468,16 @@
   /* DRAWER HEADER */
 
   .mobile-drawer-header {
-    padding: 25px 22px 22px;
+    padding: 23px 22px 19px;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
+    flex-shrink: 0;
     border-bottom: 1px solid #f0f0f0;
   }
 
   .mobile-drawer-title {
     display: block;
-    margin: 0;
     color: #171717;
     font-size: 20px;
     font-weight: 800;
@@ -527,9 +520,26 @@
 
   .mobile-drawer-content {
     flex: 1;
-    padding: 25px 20px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 23px 20px 28px;
+    scrollbar-width: thin;
+    scrollbar-color: #dddddd transparent;
   }
 
+  .mobile-drawer-content::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .mobile-drawer-content::-webkit-scrollbar-thumb {
+    background: #dddddd;
+    border-radius: 10px;
+  }
+
+  /* SECTION HEADINGS */
+
+  .mobile-account-section,
   .mobile-discover-section {
     width: 100%;
   }
@@ -538,11 +548,11 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
-    margin-bottom: 17px;
+    margin-bottom: 14px;
   }
 
   .mobile-section-label {
-    color: #171717;
+    color: #252525;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 1.2px;
@@ -554,98 +564,204 @@
     font-weight: 500;
   }
 
-  /* DISCOVER GRID */
+  /* MY ACCOUNT: THREE CARDS IN ONE ROW */
 
-  .mobile-discover-grid {
+  .mobile-account-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
   }
 
-  .mobile-discover-grid a {
-    min-height: 94px;
-    padding: 15px;
+  .mobile-account-card {
+    min-width: 0;
+    min-height: 91px;
+    padding: 12px 5px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    gap: 11px;
+    gap: 10px;
     color: #333333;
-    background: #fafafa;
-    border: 1px solid #eeeeee;
-    border-radius: 13px;
+    background: #fff7f2;
+    border: 1px solid #ffe2d1;
+    border-radius: 12px;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
+    text-align: center;
     transition:
-      color 0.2s ease,
       background 0.2s ease,
       border-color 0.2s ease,
       transform 0.2s ease;
   }
 
-  .mobile-discover-grid a svg {
-    width: 21px;
-    height: 21px;
-    color: #777777;
-    stroke-width: 1.8;
-    transition: color 0.2s ease;
+  .mobile-account-card-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ff6500;
+    background: #ffffff;
+    border-radius: 10px;
   }
 
-  .mobile-discover-grid a:hover {
+  .mobile-account-card-icon svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.9;
+  }
+
+  .mobile-account-card:hover,
+  .mobile-account-card.active {
     color: #ff6500;
-    background: #fff8f4;
+    background: #fff0e6;
     border-color: #ff6500;
     transform: translateY(-2px);
   }
 
-  .mobile-discover-grid a.active {
-    color: #ff6500;
-    background: #fff4ed;
-    border-color: #ff6500;
+  /* SECTION DIVIDER */
+
+  .mobile-discover-section {
+    margin-top: 28px;
   }
 
-  .mobile-discover-grid a:hover svg,
-  .mobile-discover-grid a.active svg {
+  /* DISCOVER: HORIZONTAL ROW LIST */
+
+  .mobile-navigation-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .mobile-navigation-list a {
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 9px 8px;
+    color: #333333;
+    background: #ffffff;
+    border-bottom: 1px solid #eeeeee;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .mobile-navigation-list a:first-child {
+    border-top: 1px solid #eeeeee;
+  }
+
+  .mobile-nav-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     color: #ff6500;
+    background: #fff3eb;
+    border-radius: 9px;
+  }
+
+  .mobile-nav-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.9;
+  }
+
+  .mobile-nav-text {
+    flex: 1;
+  }
+
+  .mobile-navigation-list a > svg {
+    width: 16px;
+    height: 16px;
+    color: #aaaaaa;
+    transition: color 0.2s ease;
+  }
+
+  .mobile-navigation-list a:hover,
+  .mobile-navigation-list a.active {
+    color: #ff6500;
+    background: #fffaf7;
+  }
+
+  .mobile-navigation-list a:hover > svg,
+  .mobile-navigation-list a.active > svg {
+    color: #ff6500;
+  }
+
+  /* LOGOUT */
+
+  .mobile-logout-link {
+    width: 100%;
+    min-height: 47px;
+    margin-top: 22px;
+    padding: 12px 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #dc4545;
+    background: #fff7f7;
+    border: 1px solid #ffe4e4;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .mobile-logout-link svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .mobile-logout-link:hover {
+    background: #fff0f0;
   }
 
   /* DRAWER FOOTER */
 
   .mobile-drawer-footer {
-    padding: 20px 22px 25px;
+    padding: 15px 20px 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
+    flex-shrink: 0;
     border-top: 1px solid #eeeeee;
     background: #ffffff;
   }
 
   .mobile-drawer-footer > svg {
-    width: 25px;
-    height: 25px;
+    width: 22px;
+    height: 22px;
     color: #ff6500;
   }
 
   .mobile-drawer-footer > span:not(.mobile-footer-tagline) {
     color: #171717;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 800;
   }
 
   .mobile-footer-tagline {
-    margin: 0;
     color: #999999;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 500;
     text-align: center;
   }
 }
 
-/* ================================
+/* =================================
    SMALL MOBILE
-================================ */
+================================= */
 
 @media (max-width: 380px) {
   .navbar-top {
@@ -681,23 +797,32 @@
     gap: 5px;
   }
 
+  .mobile-navbar-links {
+    width: min(350px, 90vw);
+  }
+
   .mobile-drawer-content {
-    padding: 20px 16px;
+    padding: 20px 15px 25px;
   }
 
-  .mobile-discover-grid {
-    gap: 9px;
+  .mobile-account-grid {
+    gap: 6px;
   }
 
-  .mobile-discover-grid a {
-    min-height: 85px;
-    padding: 12px;
+  .mobile-account-card {
+    min-height: 84px;
+    padding: 10px 3px;
+    font-size: 10px;
+  }
+
+  .mobile-navigation-list a {
+    min-height: 52px;
   }
 }
 
-/* ================================
+/* =================================
    REDUCED MOTION
-================================ */
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .navbar *,
@@ -706,41 +831,4 @@
     transition: none !important;
     animation: none !important;
   }
-}
-/* Mobile Admin Panel */
-
-.mobile-discover-grid a.mobile-admin-link {
-  color: #ff6500;
-  background: #fff4ed;
-  border-color: #ffd2b8;
-}
-
-.mobile-discover-grid a.mobile-admin-link svg {
-  color: #ff6500;
-}
-
-.mobile-discover-grid a.mobile-admin-link:hover,
-.mobile-discover-grid a.mobile-admin-link.active {
-  color: #ff6500;
-  background: #fff0e6;
-  border-color: #ff6500;
-}
-.mobile-logout-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 13px 15px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: #dc3545;
-  font-size: 14px;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-}
-
-.mobile-logout-link:hover {
-  background: #fff1f1;
 }
