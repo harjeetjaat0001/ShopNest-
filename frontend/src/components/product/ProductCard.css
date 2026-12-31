@@ -149,3 +149,66 @@
     font-size: 12px;
   }
 }
+
+/* WISHLIST HEART BUTTON */
+
+.product-card-image {
+  position: relative;
+}
+
+.wishlist-heart-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555555;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wishlist-heart-button svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2;
+}
+
+.wishlist-heart-button:hover {
+  color: #ff6500;
+  transform: scale(1.08);
+}
+
+.wishlist-heart-button.wishlist-heart-active {
+  color: #ff6500;
+  background: #fff1e9;
+  border-color: #ff6500;
+}
+
+.wishlist-heart-button.wishlist-heart-active svg {
+  fill: #ff6500;
+}
+
+.wishlist-heart-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+[data-theme="dark"] .wishlist-heart-button {
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .wishlist-heart-button.wishlist-heart-active {
+  color: #ff6500;
+  background: var(--bg-secondary);
+  border-color: #ff6500;
+}

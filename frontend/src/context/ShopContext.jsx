@@ -2,8 +2,13 @@
 import { useEffect, useState, useCallback } from "react";
 import { ShopContext } from "./ShopContextInstance";
 import Notification from "../components/common/Notification";
+import api from "../services/api";
+import { useAuth } from "./useAuth";
 
 export const ShopProvider = ({ children }) => {
+  const { user } = useAuth();
+
+  // CART STATE
   const [cartItems, setCartItems] = useState(() => {
     try {
       const savedCart = localStorage.getItem("shopnest_cart");
@@ -14,13 +19,17 @@ export const ShopProvider = ({ children }) => {
     }
   });
 
+  // WISHLIST STATE
+  const [wishlist, setWishlist] = useState([]);
+  const [wishlistLoading, setWishlistLoading] = useState(false);
+
+  // NOTIFICATION STATE
   const [notification, setNotification] = useState(null);
 
   const closeNotification = useCallback(() => {
     setNotification(null);
   }, []);
 
-  // Central notification function
   const showNotification = useCallback((data) => {
     setNotification({
       ...data,
@@ -28,11 +37,57 @@ export const ShopProvider = ({ children }) => {
     });
   }, []);
 
+  // SAVE CART
   useEffect(() => {
     localStorage.setItem("shopnest_cart", JSON.stringify(cartItems));
   }, [cartItems]);
 
-  // Add product to cart
+  // FETCH USER WISHLIST
+  useEffect(() => {
+    let cancelled = false;
+
+    const fetchWishlist = async () => {
+      if (!user) {
+        setWishlist([]);
+        setWishlistLoading(false);
+        return;
+      }
+
+      try {
+        setWishlistLoading(true);
+
+        const response = await api.get("/wishlist");
+
+        if (!cancelled) {
+          setWishlist(response.data.wishlist || []);
+        }
+      } catch (error) {
+        console.error(
+          "Wishlist fetch error:",
+          error.response?.data?.message || error.message
+        );
+
+        if (!cancelled) {
+          showNotification({
+            type: "error",
+            message: "Unable to load wishlist.",
+          });
+        }
+      } finally {
+        if (!cancelled) {
+          setWishlistLoading(false);
+        }
+      }
+    };
+
+    fetchWishlist();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user, showNotification]);
+
+  // ADD TO CART
   const addToCart = (product, quantity = 1) => {
     if (!product || !product._id) {
       showNotification({
@@ -102,7 +157,7 @@ export const ShopProvider = ({ children }) => {
     });
   };
 
-  // Increase quantity
+  // INCREASE CART QUANTITY
   const increaseQuantity = (productId) => {
     const item = cartItems.find(
       (item) => item._id === productId
@@ -127,7 +182,7 @@ export const ShopProvider = ({ children }) => {
     );
   };
 
-  // Decrease quantity
+  // DECREASE CART QUANTITY
   const decreaseQuantity = (productId) => {
     const item = cartItems.find(
       (item) => item._id === productId
@@ -149,7 +204,7 @@ export const ShopProvider = ({ children }) => {
     );
   };
 
-  // Remove product
+  // REMOVE FROM CART
   const removeFromCart = (productId) => {
     const itemExists = cartItems.some(
       (item) => item._id === productId
@@ -167,7 +222,7 @@ export const ShopProvider = ({ children }) => {
     });
   };
 
-  // Clear cart
+  // CLEAR CART
   const clearCart = () => {
     if (cartItems.length === 0) return;
 
@@ -179,12 +234,99 @@ export const ShopProvider = ({ children }) => {
     });
   };
 
+  // CHECK WISHLIST
+  const isInWishlist = (productId) => {
+    return wishlist.some(
+      (item) => item._id === productId
+    );
+  };
+
+  // ADD OR REMOVE WISHLIST PRODUCT
+  const toggleWishlist = async (product) => {
+    if (!user) {
+      showNotification({
+        type: "info",
+        message: "Please login to use your wishlist.",
+      });
+      return false;
+    }
+
+    if (!product?._id) return false;
+
+    const alreadySaved = isInWishlist(product._id);
+
+    try {
+      if (alreadySaved) {
+        await api.delete(`/wishlist/${product._id}`);
+
+        setWishlist((prev) =>
+          prev.filter((item) => item._id !== product._id)
+        );
+
+        showNotification({
+          type: "info",
+          message: "Product removed from wishlist.",
+        });
+      } else {
+        await api.post(`/wishlist/${product._id}`);
+
+        setWishlist((prev) => [...prev, product]);
+
+        showNotification({
+          type: "success",
+          message: "Product added to wishlist.",
+        });
+      }
+
+      return true;
+    } catch (error) {
+      console.error(
+        "Wishlist update error:",
+        error.response?.data?.message || error.message
+      );
+
+      showNotification({
+        type: "error",
+        message:
+          error.response?.data?.message ||
+          "Unable to update wishlist.",
+      });
+
+      return false;
+    }
+  };
+
+  // REMOVE WISHLIST PRODUCT
+  const removeFromWishlist = async (productId) => {
+    try {
+      await api.delete(`/wishlist/${productId}`);
+
+      setWishlist((prev) =>
+        prev.filter((item) => item._id !== productId)
+      );
+
+      showNotification({
+        type: "info",
+        message: "Product removed from wishlist.",
+      });
+    } catch (error) {
+      console.error("Remove wishlist error:", error);
+
+      showNotification({
+        type: "error",
+        message: "Unable to remove product.",
+      });
+    }
+  };
+
+  // CART TOTAL
   const cartTotal = cartItems.reduce(
     (total, item) =>
       total + Number(item.price) * item.quantity,
     0
   );
 
+  // CART COUNT
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
@@ -201,6 +343,13 @@ export const ShopProvider = ({ children }) => {
         clearCart,
         cartTotal,
         cartCount,
+
+        wishlist,
+        wishlistLoading,
+        toggleWishlist,
+        removeFromWishlist,
+        isInWishlist,
+
         showNotification,
       }}
     >

@@ -107,14 +107,6 @@ const Navbar = () => {
                   <span>My Orders</span>
                 </Link>
 
-                <Link
-                  to="/wishlist"
-                  className="navbar-action-button"
-                >
-                  <FiHeart />
-                  <span>Wishlist ({wishlist.length})</span>
-                </Link>
-
                 {user?.role === "admin" && (
                   <Link
                     to="/admin"

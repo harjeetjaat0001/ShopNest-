@@ -75,6 +75,14 @@ const userSchema = new mongoose.Schema(
         phone: String,
       },
     ],
+
+    // User Wishlist
+    wishlist: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Product",
+      },
+    ],
   },
   { timestamps: true }
 );

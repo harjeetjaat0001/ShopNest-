@@ -15,6 +15,7 @@
 }
 
 .navbar-top {
+  width: 100%;
   max-width: 1400px;
   height: 100%;
   margin: 0 auto;
@@ -22,7 +23,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 20px;
+  min-width: 0;
 }
 
 .navbar-left {
@@ -64,6 +66,7 @@
   letter-spacing: -1.1px;
   color: #171717;
   line-height: 1;
+  white-space: nowrap;
 }
 
 .navbar-brand-name span {
@@ -78,7 +81,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 34px;
+  flex: 1;
+  min-width: 0;
+  gap: clamp(14px, 2.2vw, 34px);
 }
 
 .navbar-links a {
@@ -89,6 +94,7 @@
   font-weight: 600;
   transition: color 0.2s ease;
   padding: 28px 0;
+  white-space: nowrap;
 }
 
 .navbar-links a:hover,
@@ -115,13 +121,14 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 17px;
+  flex-shrink: 0;
+  gap: 12px;
 }
 
 .desktop-account-actions {
   display: flex;
   align-items: center;
-  gap: 17px;
+  gap: 13px;
 }
 
 .navbar-user {
@@ -130,6 +137,7 @@
   gap: 8px;
   color: #171717;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .navbar-user-icon {
@@ -141,6 +149,7 @@
   background: #fff1e9;
   color: #ff6500;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .navbar-user-icon svg {
@@ -172,6 +181,7 @@
 .navbar-action-button svg {
   width: 16px;
   height: 16px;
+  flex-shrink: 0;
 }
 
 .navbar-action-button:hover {
@@ -184,6 +194,92 @@
 
 .navbar-action-button.logout-button:hover {
   color: #e53935;
+}
+
+/* =================================
+   THEME BUTTON
+================================= */
+
+.theme-toggle-button {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 19px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.theme-toggle-button:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+  transform: rotate(12deg);
+}
+
+.theme-toggle-button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* =================================
+   WISHLIST ICON
+================================= */
+
+.navbar-wishlist-button {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.navbar-wishlist-button > svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2;
+}
+
+/* Hide Wishlist text, keep icon and count badge */
+.navbar-wishlist-button span:not(.wishlist-count) {
+  display: none;
+}
+
+.navbar-wishlist-button:hover {
+  color: #ff6500;
+  border-color: #ff6500;
+}
+
+.wishlist-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ff6500;
+  color: #ffffff;
+  border: 2px solid var(--bg-card);
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
 }
 
 /* =================================
@@ -237,12 +333,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   color: #222222;
   background: #f7f7f7;
   border-radius: 50%;
   text-decoration: none;
   transition: all 0.2s ease;
-  flex-shrink: 0;
 }
 
 .cart-button svg {
@@ -283,6 +379,7 @@
   height: 39px;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   color: #222222;
   background: #f7f7f7;
   border: none;
@@ -312,29 +409,58 @@
 }
 
 /* =================================
-   TABLET
+   TABLET / SMALL DESKTOP
 ================================= */
 
-@media (max-width: 1050px) {
+@media (min-width: 701px) and (max-width: 1100px) {
   .navbar-top {
-    padding: 0 22px;
-    gap: 18px;
-  }
-
-  .navbar-links {
-    gap: 22px;
-  }
-
-  .desktop-account-actions {
-    gap: 12px;
-  }
-
-  .navbar-actions {
+    padding: 0 20px;
     gap: 12px;
   }
 
   .navbar-brand-name {
-    font-size: 23px;
+    font-size: 22px;
+  }
+
+  .navbar-links {
+    gap: 13px;
+  }
+
+  .navbar-links a {
+    font-size: 12px;
+  }
+
+  .desktop-account-actions {
+    gap: 9px;
+  }
+
+  .navbar-actions {
+    gap: 8px;
+  }
+
+  .navbar-action-button {
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .navbar-user-name {
+    display: none;
+  }
+
+  .theme-toggle-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .navbar-wishlist-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .cart-button {
+    width: 39px;
+    height: 39px;
   }
 }
 
@@ -349,16 +475,15 @@
 
   .navbar-top {
     padding: 0 15px;
-    gap: 10px;
+    gap: 8px;
   }
 
   .navbar-left {
-    gap: 10px;
+    gap: 9px;
   }
 
   .navbar-menu-toggle {
     display: flex;
-    flex-shrink: 0;
   }
 
   .navbar-logo {
@@ -386,7 +511,7 @@
   }
 
   .navbar-actions {
-    gap: 9px;
+    gap: 8px;
   }
 
   .mobile-account-wrapper {
@@ -399,6 +524,12 @@
   .mobile-logout-button-icon {
     width: 39px;
     height: 39px;
+  }
+
+  .navbar-wishlist-button {
+    width: 39px;
+    height: 39px;
+    min-width: 39px;
   }
 
   .cart-button {
@@ -564,7 +695,7 @@
     font-weight: 500;
   }
 
-  /* MY ACCOUNT: THREE CARDS IN ONE ROW */
+  /* ACCOUNT CARDS */
 
   .mobile-account-grid {
     display: grid;
@@ -620,13 +751,11 @@
     transform: translateY(-2px);
   }
 
-  /* SECTION DIVIDER */
+  /* DISCOVER */
 
   .mobile-discover-section {
     margin-top: 28px;
   }
-
-  /* DISCOVER: HORIZONTAL ROW LIST */
 
   .mobile-navigation-list {
     display: flex;
@@ -788,9 +917,11 @@
   .navbar-menu-toggle,
   .mobile-account-button,
   .mobile-logout-button-icon,
+  .navbar-wishlist-button,
   .cart-button {
     width: 35px;
     height: 35px;
+    min-width: 35px;
   }
 
   .mobile-account-wrapper {
@@ -821,46 +952,8 @@
 }
 
 /* =================================
-   REDUCED MOTION
+   DARK THEME
 ================================= */
-
-@media (prefers-reduced-motion: reduce) {
-  .navbar *,
-  .mobile-navbar-links,
-  .mobile-menu-overlay {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-.theme-toggle-button {
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-  font-size: 19px;
-  transition: all 0.25s ease;
-  flex-shrink: 0;
-}
-
-.theme-toggle-button:hover {
-  color: var(--accent-color);
-  border-color: var(--accent-color);
-  transform: rotate(12deg);
-}
-
-.theme-toggle-button:focus-visible {
-  outline: 2px solid var(--accent-color);
-  outline-offset: 3px;
-}
-
-/* =========================================
-   SHOPNEST DARK THEME - NAVBAR
-========================================= */
 
 [data-theme="dark"] .navbar {
   background: var(--bg-card);
@@ -868,13 +961,21 @@
   border-bottom: 1px solid var(--border-color);
 }
 
+[data-theme="dark"] .navbar-brand-name,
 [data-theme="dark"] .navbar-user,
 [data-theme="dark"] .navbar-action-button,
-[data-theme="dark"] .mobile-account-button,
-[data-theme="dark"] .mobile-logout-button-icon,
+[data-theme="dark"] .navbar-links a,
 [data-theme="dark"] .cart-button,
-[data-theme="dark"] .navbar-menu-toggle {
+[data-theme="dark"] .navbar-menu-toggle,
+[data-theme="dark"] .navbar-wishlist-button {
   color: var(--text-primary);
+}
+
+[data-theme="dark"] .navbar-links a:hover,
+[data-theme="dark"] .navbar-links a.active,
+[data-theme="dark"] .navbar-action-button:hover,
+[data-theme="dark"] .navbar-wishlist-button:hover {
+  color: var(--accent-color);
 }
 
 [data-theme="dark"] .navbar-user-icon,
@@ -885,7 +986,8 @@
   background: var(--bg-secondary);
 }
 
-[data-theme="dark"] .cart-count {
+[data-theme="dark"] .cart-count,
+[data-theme="dark"] .wishlist-count {
   border-color: var(--bg-card);
 }
 
@@ -895,7 +997,9 @@
   border-color: var(--border-color);
 }
 
-/* Mobile drawer */
+/* =================================
+   DARK THEME - MOBILE DRAWER
+================================= */
 
 @media (max-width: 700px) {
   [data-theme="dark"] .mobile-navbar-links,
@@ -954,102 +1058,36 @@
   }
 }
 
-/* MOBILE WISHLIST BUTTON */
+/* =================================
+   REDUCED MOTION
+================================= */
 
-.mobile-wishlist-button {
-  display: none;
-  position: relative;
-  width: 39px;
-  height: 39px;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-primary);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  text-decoration: none;
-  transition: all 0.2s ease;
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .mobile-navbar-links,
+  .mobile-menu-overlay {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
-.mobile-wishlist-button > svg {
-  width: 19px;
-  height: 19px;
-  stroke-width: 2;
-}
-
-.mobile-wishlist-button:hover,
-.mobile-wishlist-button:active {
-  color: var(--accent-color);
-  border-color: var(--accent-color);
-}
-
-.mobile-wishlist-count {
+/* Wishlist count: same style as cart count */
+.navbar-wishlist-button .wishlist-count {
   position: absolute;
   top: -5px;
   right: -5px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--bg-card);
-  border-radius: 20px;
-  background: var(--accent-color);
-  color: #fff;
-  font-size: 9px;
-  font-weight: 750;
-}
-
-@media (max-width: 700px) {
-  .mobile-wishlist-button {
-    display: flex;
-  }
-}
-
-@media (max-width: 380px) {
-  .mobile-wishlist-button {
-    width: 35px;
-    height: 35px;
-  }
-
-  .mobile-wishlist-button > svg {
-    width: 17px;
-    height: 17px;
-  }
-}
-.navbar-wishlist-button {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  color: inherit;
-  text-decoration: none;
-  font-size: 21px;
-  border-radius: 50%;
-  transition: color 0.2s ease;
-}
-
-.navbar-wishlist-button:hover {
-  color: #ff6500;
-}
-
-.wishlist-count {
-  position: absolute;
-  top: -3px;
-  right: -4px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  color: #ffffff;
   background: #ff6500;
-  color: #fff;
+  border: 2px solid #ffffff;
   border-radius: 20px;
   font-size: 10px;
   font-weight: 700;
+  line-height: 1;
+  z-index: 2;
 }

@@ -31,6 +31,7 @@ import MyOrders from "./pages/MyOrders";
 import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import ThemeProvider from "./context/ThemeProvider";
+import Wishlist from "./pages/Wishlist";
 
 
 const AppContent = () => {
@@ -61,6 +62,7 @@ const AppContent = () => {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/my-orders" element={<MyOrders />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/wishlist" element={<Wishlist />} />
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
