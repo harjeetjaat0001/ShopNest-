@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+
 import {
   FiShoppingCart,
   FiUser,
@@ -9,17 +9,20 @@ import {
   FiX,
   FiShoppingBag,
   FiShield,
+  FiPackage,
+  FiHome,
 } from "react-icons/fi";
 
 import { useShop } from "../../context/useShop";
 import { useAuth } from "../../context/useAuth";
+
 import "./Navbar.css";
 
 const Navbar = () => {
   const { cartCount } = useShop();
   const { user, isLoggedIn, logout } = useAuth();
-  const navigate = useNavigate();
 
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
@@ -33,60 +36,146 @@ const Navbar = () => {
   return (
     <header className="navbar">
       <div className="navbar-top">
-        <Link to="/" className="navbar-logo" onClick={closeMenu}>
-          <span className="navbar-logo-icon">
-            <FiShoppingBag />
-          </span>
 
-          <span className="navbar-brand-name">
-            Shop<span>Nest</span>
-          </span>
-        </Link>
+        {/* LEFT: MENU + LOGO */}
+        <div className="navbar-left">
+          <button
+            type="button"
+            className={`navbar-menu-toggle ${
+              menuOpen ? "menu-active" : ""
+            }`}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+          >
+            {menuOpen ? <FiX /> : <FiMenu />}
+          </button>
 
+          <Link
+            to="/"
+            className="navbar-logo"
+            onClick={closeMenu}
+          >
+            <span className="navbar-logo-icon">
+              <FiShoppingBag />
+            </span>
+
+            <span className="navbar-brand-name">
+              Shop<span>Nest</span>
+            </span>
+          </Link>
+        </div>
+
+        {/* DESKTOP NAVIGATION */}
         <nav className="navbar-links">
-          <NavLink to="/">Home</NavLink>
-          <NavLink to="/products">Shop</NavLink>
-          <NavLink to="/mens">Men</NavLink>
-          <NavLink to="/womens">Women</NavLink>
-          <NavLink to="/kids">Kids</NavLink>
+          <NavLink to="/" end>
+            Home
+          </NavLink>
+
+          <NavLink to="/products">
+            Shop
+          </NavLink>
+
+          <NavLink to="/mens">
+            Men
+          </NavLink>
+
+          <NavLink to="/womens">
+            Women
+          </NavLink>
+
+          <NavLink to="/kids">
+            Kids
+          </NavLink>
         </nav>
 
+        {/* RIGHT ACTIONS */}
         <div className="navbar-actions">
-          {isLoggedIn ? (
-            <>
-              <span className="navbar-user">
-                <FiUser />
-                <span className="navbar-user-name">
-                  {user?.name}
-                </span>
-              </span>
 
-              {user?.role === "admin" && (
+          {/* DESKTOP ACCOUNT */}
+          <div className="desktop-account-actions">
+            {isLoggedIn ? (
+              <>
                 <Link
-                  to="/admin"
-                  className="navbar-action-button admin-link"
+                  to="/profile"
+                  className="navbar-user"
+                  title="My Account"
                 >
-                  Admin
-                </Link>
-              )}
+                  <span className="navbar-user-icon">
+                    <FiUser />
+                  </span>
 
+                  <span className="navbar-user-name">
+                    {user?.name || "My Account"}
+                  </span>
+                </Link>
+
+                <Link
+                  to="/my-orders"
+                  className="navbar-action-button"
+                >
+                  <FiPackage />
+                  <span>My Orders</span>
+                </Link>
+
+                {user?.role === "admin" && (
+                  <Link
+                    to="/admin"
+                    className="navbar-action-button admin-link"
+                  >
+                    <FiShield />
+                    <span>Admin</span>
+                  </Link>
+                )}
+
+                <button
+                  type="button"
+                  className="navbar-action-button logout-button"
+                  onClick={handleLogout}
+                  title="Logout"
+                >
+                  <FiLogOut />
+                  <span>Logout</span>
+                </button>
+              </>
+            ) : (
+              <Link
+                to="/login"
+                className="navbar-action-button"
+              >
+                <FiUser />
+                <span>Login</span>
+              </Link>
+            )}
+          </div>
+
+          {/* MOBILE ACCOUNT */}
+          <div className="mobile-account-wrapper">
+            <Link
+              to={isLoggedIn ? "/profile" : "/login"}
+              className="mobile-account-button"
+              aria-label={isLoggedIn ? "My Profile" : "Login"}
+              title={isLoggedIn ? "My Profile" : "Login"}
+              onClick={closeMenu}
+            >
+              <FiUser />
+            </Link>
+
+            {isLoggedIn && (
               <button
                 type="button"
-                className="navbar-action-button logout-button"
+                className="mobile-logout-button-icon"
                 onClick={handleLogout}
+                aria-label="Logout"
                 title="Logout"
               >
                 <FiLogOut />
-                <span>Logout</span>
               </button>
-            </>
-          ) : (
-            <Link to="/login" className="navbar-action-button">
-              <FiUser />
-              <span>Login</span>
-            </Link>
-          )}
+            )}
+          </div>
 
+          {/* CART */}
           <Link
             to="/cart"
             className="cart-button"
@@ -99,21 +188,10 @@ const Navbar = () => {
               {cartCount > 99 ? "99+" : cartCount}
             </span>
           </Link>
-
-          <button
-  type="button"
-  className={`navbar-menu-toggle ${menuOpen ? "menu-active" : ""}`}
-  onClick={() => setMenuOpen((prev) => !prev)}
-  aria-label={menuOpen ? "Close menu" : "Open menu"}
-  aria-expanded={menuOpen}
-  aria-controls="mobile-navigation"
->
-  <FiMenu />
-</button>
         </div>
       </div>
 
-      {/* Mobile Overlay */}
+      {/* MOBILE OVERLAY */}
       <button
         type="button"
         className={`mobile-menu-overlay ${
@@ -124,7 +202,7 @@ const Navbar = () => {
         tabIndex={menuOpen ? 0 : -1}
       />
 
-      {/* Mobile Drawer */}
+      {/* MOBILE DISCOVER DRAWER */}
       <nav
         id="mobile-navigation"
         className={`mobile-navbar-links ${
@@ -132,123 +210,165 @@ const Navbar = () => {
         }`}
         aria-hidden={!menuOpen}
       >
+        {/* DRAWER HEADER */}
         <div className="mobile-drawer-header">
-          <span className="mobile-drawer-title">
-            Menu
-          </span>
-
-         <button
-  type="button"
-  className="mobile-drawer-close"
-  onClick={closeMenu}
-  aria-label="Close navigation menu"
->
-  <FiX />
-</button>
-        </div>
-
-        <div className="mobile-drawer-content">
-          <div className="mobile-navigation-group">
-            <span className="mobile-section-label">
-              DISCOVER
+          <div>
+            <span className="mobile-drawer-title">
+              Explore ShopNest
             </span>
 
-            <NavLink to="/" onClick={closeMenu}>
-              Home
-            </NavLink>
-
-            <NavLink to="/products" onClick={closeMenu}>
-              Shop All
-            </NavLink>
-
-            <NavLink to="/mens" onClick={closeMenu}>
-              Men
-            </NavLink>
-
-            <NavLink to="/womens" onClick={closeMenu}>
-              Women
-            </NavLink>
-
-            <NavLink to="/kids" onClick={closeMenu}>
-              Kids
-            </NavLink>
+            <p className="mobile-drawer-subtitle">
+              Discover your next favourite
+            </p>
           </div>
 
-          <div className="mobile-drawer-divider" />
+          <button
+            type="button"
+            className="mobile-drawer-close"
+            onClick={closeMenu}
+            aria-label="Close navigation menu"
+            tabIndex={menuOpen ? 0 : -1}
+          >
+            <FiX />
+          </button>
+        </div>
 
-          <div className="mobile-account-section">
-            <span className="mobile-section-label">
-              ACCOUNT
-            </span>
+        {/* DRAWER CONTENT */}
+        <div className="mobile-drawer-content">
 
-            {isLoggedIn ? (
-              <>
-                <div className="mobile-user-card">
-                  <div className="mobile-user-avatar">
-                    <FiUser />
-                  </div>
+          {/* DISCOVER SECTION */}
+          <section className="mobile-discover-section">
+            <div className="mobile-section-heading">
+              <span className="mobile-section-label">
+                DISCOVER
+              </span>
 
-                  <div className="mobile-user-details">
-                    <span className="mobile-user-name">
-                      {user?.name || "User"}
-                    </span>
+              <span className="mobile-section-caption">
+                Explore collections
+              </span>
+            </div>
 
-                    <span className="mobile-user-caption">
-                      Welcome to ShopNest
-                    </span>
-                  </div>
+            <div className="mobile-discover-grid">
+              <NavLink
+                to="/"
+                end
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                <FiHome />
+                <span>Home</span>
+              </NavLink>
 
-                  <span className="mobile-user-role">
-                    {user?.role === "admin" ? "ADMIN" : "USER"}
-                  </span>
-                </div>
+              <NavLink
+                to="/products"
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                <FiPackage />
+                <span>Shop All</span>
+              </NavLink>
+
+              <NavLink
+                to="/mens"
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                <FiUser />
+                <span>Men</span>
+              </NavLink>
+
+              <NavLink
+                to="/womens"
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                <FiUser />
+                <span>Women</span>
+              </NavLink>
+
+              <NavLink
+                to="/kids"
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+              >
+                <FiShoppingBag />
+                <span>Kids</span>
+              </NavLink>
+            </div>
+          </section>
+
+          {/* ACCOUNT SECTION */}
+          {isLoggedIn && (
+            <section className="mobile-discover-section">
+              <div className="mobile-section-heading">
+                <span className="mobile-section-label">
+                  MY ACCOUNT
+                </span>
+
+                <span className="mobile-section-caption">
+                  Manage your account
+                </span>
+              </div>
+
+              <div className="mobile-discover-grid">
+                <NavLink
+                  to="/my-orders"
+                  onClick={closeMenu}
+                  tabIndex={menuOpen ? 0 : -1}
+                >
+                  <FiPackage />
+                  <span>My Orders</span>
+                </NavLink>
+
+                <NavLink
+                  to="/profile"
+                  onClick={closeMenu}
+                  tabIndex={menuOpen ? 0 : -1}
+                >
+                  <FiUser />
+                  <span>My Profile</span>
+                </NavLink>
 
                 {user?.role === "admin" && (
-                  <Link
+                  <NavLink
                     to="/admin"
-                    className="mobile-dashboard-link"
                     onClick={closeMenu}
                     tabIndex={menuOpen ? 0 : -1}
+                    className="mobile-admin-link"
                   >
-                    <span className="mobile-dashboard-icon">
-                      <FiShield />
-                    </span>
-
-                    <span>Admin Dashboard</span>
-
-                    <span className="mobile-link-arrow">
-                      →
-                    </span>
-                  </Link>
+                    <FiShield />
+                    <span>Admin Panel</span>
+                  </NavLink>
                 )}
+              </div>
+            </section>
+          )}
 
+          {/* LOGOUT */}
+          {isLoggedIn && (
+            <section className="mobile-discover-section">
+              <div className="mobile-discover-grid">
                 <button
                   type="button"
-                  className="mobile-logout-button"
+                  className="mobile-logout-link"
                   onClick={handleLogout}
                   tabIndex={menuOpen ? 0 : -1}
                 >
                   <FiLogOut />
                   <span>Logout</span>
                 </button>
-              </>
-            ) : (
-              <Link
-                to="/login"
-                className="mobile-login-link"
-                onClick={closeMenu}
-                tabIndex={menuOpen ? 0 : -1}
-              >
-                <FiUser />
-                Login to your account
-              </Link>
-            )}
-          </div>
+              </div>
+            </section>
+          )}
+
         </div>
 
+        {/* DRAWER FOOTER */}
         <div className="mobile-drawer-footer">
           <FiShoppingBag />
+
           <span>ShopNest</span>
+
           <span className="mobile-footer-tagline">
             Your everyday shopping destination
           </span>

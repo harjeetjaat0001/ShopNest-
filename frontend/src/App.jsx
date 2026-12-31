@@ -13,6 +13,7 @@ import AdminProducts from "./admin/pages/Products";
 import AdminOrders from "./admin/pages/Orders";
 import AddProduct from "./admin/pages/AddProduct";
 import EditProduct from "./admin/EditProduct";
+import AdminUsers from "./admin/pages/Users";
 
 import Home from "./pages/Home";
 import Products from "./pages/Products";
@@ -24,8 +25,10 @@ import VerifyEmail from "./pages/VerifyEmail";
 import ForgotPassword from "./pages/ForgotPassword";
 import Checkout from "./pages/checkout/Checkout";
 import OrderSuccess from "./pages/order-success/OrderSuccess";
-import AdminUsers from "./admin/pages/Users";
+import MyOrders from "./pages/MyOrders";
+import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
+
 
 const AppContent = () => {
   const location = useLocation();
@@ -51,12 +54,16 @@ const AppContent = () => {
         <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
 
+        {/* Order Success */}
         <Route path="/order-success" element={<OrderSuccess />} />
 
-        {/* User Routes */}
+        {/* Protected User Routes */}
         <Route element={<ProtectedRoute allowedRoles={["user", "admin"]} />}>
           <Route path="/cart" element={<Cart />} />
           <Route path="/checkout" element={<Checkout />} />
+          <Route path="/my-orders" element={<MyOrders />} />
+          <Route path="/profile" element={<Profile />} />
+          
         </Route>
 
         {/* Admin Routes */}
@@ -71,7 +78,7 @@ const AppContent = () => {
           </Route>
         </Route>
 
-        {/* 404 Not Found */}
+        {/* 404 */}
         <Route path="*" element={<NotFound />} />
       </Routes>
 
